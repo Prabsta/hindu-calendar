@@ -187,12 +187,23 @@ What this changes in the plan: art commissioning and scholar review become a **P
 
 New open question: for the personalised sankalpam, are **segment recordings with text-only slots** acceptable, or must every slot value have a recording (this multiplies the recording work, for example all gotras and all tithis)?
 
+## 7.17 Decision: onboarding wording, "both, sampradaya first" (Prab, 2026-12-16)
+
+**Chosen**: onboarding **leads with sampradaya names** (Smartha, SriVaishnava, Madhwa) and shows the familiar community name (for example Iyer, Iyengar) only as a **secondary hint**, not as the label of the choice. This is a softer version of my recommendation in 7.3 item 1 (sampradaya names only, community words as search synonyms). Rules to keep it safe [D]:
+
+1. The selectable value is the sampradaya. A community hint appears as small helper text ("Often followed by Iyengar families") and is never the button label, never stored as a profile field, and never used to infer anything else (the app never sets sampradaya from a community word).
+2. The helper wording uses "often" or "commonly", because the link between community and sampradaya is not one to one [U] (7.3).
+3. The hint text is localised and part of the reviewed content (doc 03), because it is religiously and socially sensitive wording. **A scholar should review the exact wording** of every sampradaya label, sub-tradition label (Vadakalai, Thenkalai) and community hint, in each language.
+4. A person who does not recognise the sampradaya name can search by community word and land on the right choice (search synonyms), and always has "I'm not sure".
+5. The hints are not shown on widgets, notifications or share cards (same privacy rule as the avatar, 7.15 item 7).
+6. Apple angle: the screen is neutral descriptive text; 1.1.1 concerns discriminatory or mean-spirited content about religion [V]. Keep hints descriptive, not ranking, and keep community words out of marketing copy and keywords unless a scholar and Prab agree.
+
 ## 7.13 Open questions for Prab (to be answered on cards)
 
 1. **Avatar mode default**: ~~A, B or C above~~ **answered: C, illustrated with tilaka per sampradaya (7.15).**
 2. **First tradition for the avatar and phrases**: ~~SriVaishnava only, or all three~~ **answered: SriVaishnava first, then Tamil Smartha (doc 06 decision 1).**
 3. **Sub-sect treatment**: ask Vadakalai or Thenkalai at onboarding, or leave it as an optional later setting?
-4. **Community words**: hide "Iyer" and "Iyengar" and use sampradaya names, as recommended?
+4. **Community words**: ~~hide "Iyer" and "Iyengar"?~~ **answered: both, sampradaya first, community name as a secondary hint (7.17); scholar to review wording.**
 5. **Who provides the artwork and the audio**: a commissioned illustrator with scholar review, and which scholars record?
 6. **Voice**: ~~scholar recordings for mantras only, and system speech for explanations?~~ **answered: scholar-recorded mantras only; AI voice for guidance and explanations only (7.16).**
 7. **Languages for v1** among English, Tamil, Telugu, Kannada, Malayalam, Hindi, Sanskrit (the same as doc 06 decision 12).

@@ -62,7 +62,7 @@ Recommended answers are in **bold** where I have one.
 16. **Kids and families**: confirm that v1 is adult-only with parent-entered child records, no child accounts.
 17. **Whether to include horoscope or muhurta advice** in v1 given the App Store 4.3(b) risk (PR #5 decision 12). **Leave out of v1**.
 18. **Avatar default** (doc 07 sections 7.10 and 7.15): **decided by Prab on 2026-12-16: illustrated vadhyar, tilaka per sampradaya**, with scholar-approved artwork per tradition, the respect safeguards in 7.15, and a voice-only opt-out. (My earlier recommendation was voice or abstract by default; Prab chose the illustrated option.)
-19. **Community words in onboarding**: use sampradaya names only (Smartha, SriVaishnava, Madhwa) and not Iyer or Iyengar. **Sampradaya names only**.
+19. **Community words in onboarding**: **decided by Prab on 2026-12-16: both, sampradaya first.** Onboarding leads with sampradaya names (Smartha, SriVaishnava, Madhwa) and shows the familiar community name (Iyer, Iyengar) as a secondary hint only (doc 07 section 7.17). **A scholar reviews the exact wording** of all labels and hints in every language.
 20. **First tradition scope for the personalisation layer**: follows decision 1: SriVaishnava first, then Tamil Smartha. Madhwa and regional Smartha traditions from the Gemini material are later waves.
 
 ## 6.4 What I recommend doing next, in order
