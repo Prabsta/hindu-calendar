@@ -131,8 +131,8 @@ My recommendation [D]: **F for hands and water**, delivered as **A in SwiftUI** 
 
 1. **Animation approach: decided by Prab on 2026-12-16: a Rive character from day one** (my recommendation was hybrid F with SwiftUI key poses first). Consequences: hire or contract a Rive animator for the body rig and a hand-pose library before the pilot; keep a scholar-reviewed still for every pose so review does not depend on motion; keep Reduce Motion fallback to stills (Rive has no built-in marker like Lottie's, so this is our own code, unverified); filming a scholar as reference is still advised for the hands; the 1-step achamana prototype (item 6) now tests the rig, not Rive against Lottie.
 2. **Pilot scope:** morning sandhya only, SriVaishnava, with mudras and nyasa deferred. **Recommended.**
-3. **Eligibility and the Gayatri:** ask "initiated and instructed" as a user-set fact, with a Pauranika alternative, and a note that a teacher remains the authority. Needs Prab's and the scholar's agreement.
-4. **Gayatri audio:** play only in full form for users who say they are initiated. **Recommended** unless the scholar disagrees.
+3. **Eligibility and the Gayatri: decided by Prab on 2026-12-16: the same full form for everyone**, with no initiation question (my recommendation was to ask and offer a Pauranika alternative). The app still must not infer or rule on eligibility, and should keep a plain note that a teacher is the authority. **Open for the first scholar to confirm or object**, because the sources I read describe initiation and instruction by a teacher as the traditional condition (12.9). If the scholar objects, the fallback is a gate on Gayatri audio only.
+4. **Gayatri audio:** follows decision 3: available in the full form to everyone, unless the scholar objects. Keep it out of marketing and free previews as a courtesy [D].
 5. **Filming:** can you find the first scholar willing to be filmed as reference, and agree a rights note (no use for training or voice or face cloning)?
 6. **Prototype first:** a 1-step demo (achamana) in Rive and Lottie to compare, before commissioning art.
 
