@@ -13,7 +13,7 @@ Tags: **[V]** = I read it on a primary page or in code during this task. **[T]**
 5. **Engine choice is separate and reversible** because of the interface already built. Recommendation: **ship on the JPL/Skyfield engine** (no licence, no purchase, matches Swiss to under 0.3 s on limb ends per `docs/jpl-backup-engine.md`), and keep Swiss as a cross-check in tests. Buy the Swiss Professional licence only if you want to use Swiss on the server or in the app. See section 4.
 6. **Subscriptions inside the app use StoreKit (in-app purchase).** Selling API access to other developers on the web is a different product and can stay outside Apple's system if it does not unlock anything in the iPhone app (section 5).
 
-The decisions Prab needs to make are listed in section 9.
+The decisions Prab needs to make are listed in section 9. A full App Store check of this design, with pass/fail/unknown and a test for each item, is in `docs/app-store-compliance-checklist.md`; section 5 below is only the summary of the rules that shape the architecture.
 
 ## 2. Corrections to the pasted text
 
@@ -120,6 +120,8 @@ Alternatives I looked at but did not test:
 
 ## 5. App Store rules that shape the design
 
+(The full item-by-item check is in `docs/app-store-compliance-checklist.md`.)
+
 Quoted from Apple's App Review Guidelines page [V, fetched today; I read the first 100,000 of 120,000 characters, not the rest].
 
 - **Subscriptions must use in-app purchase.** 3.1.1: "If you want to unlock features or functionality within your app, (by way of example: subscriptions, ... access to premium content ...), you must use in-app purchase." And 3.1.2(a): an auto-renewable subscription "must provide ongoing value" and last "at least seven days and be available across all of the user's devices." So: use StoreKit 2 auto-renewable subscriptions in one subscription group, with an introductory free trial offer for the trial, monthly and yearly products.
@@ -224,6 +226,41 @@ A **festival rule** (data the app interprets; no code):
 
 (Which months and variants a real festival uses must come from the sources; the example only shows the shape.) Solar and nakshatra rules use `{"calendar":"solar","rashi":"mesha","nakshatra":"ardra"}`. Data size is small: a few hundred rules at about 1 KB each is well under 1 MB.
 
+## 6A. Delivery to SwiftUI and widgets: the "rolling local cache plus cloud API" input
+
+A second suggestion (pasted by Prab, from Gemini) proposes: a Python backend computes the panchang; the app syncs rolling 30 to 90 day JSON chunks into an App Group shared SQLite or SwiftData store; SwiftUI views and widgets read only from that store; a `/v1/panchang/range` endpoint returns ISO-8601 UTC timestamps for every transition; widget timeline entries are placed at each transition; a shared Swift package ("VedicCoreKit") holds models, the store reader and the notification scheduler; `BGAppRefreshTask` tops up the cache; and GPS is rounded to one decimal so a CDN can share "city grid" payloads. Evaluation:
+
+**Consistent with the server-first recommendation, and adopted**
+- Local store as the only thing screens and widgets read; batch range sync instead of one request per swipe; widgets built from dated timeline entries at each transition (this is what Apple's article recommends [V, section 3.1]); a shared Swift package used by the app, widget extension and later targets; refresh the widget timelines after each sync with `WidgetCenter`.
+- A tithi, nakshatra or sunrise instant is a fixed moment in time, so UTC timestamps are right. Keep the IANA zone id in the record's metadata for display and for DST-correct day boundaries.
+- Our section 6.5 day record already has the same shape. Change it to UTC timestamps (with the zone id beside them) and add a range endpoint that returns several days.
+- Using the same App Group ID across your own apps lets a second app read saved cities and settings. App Groups are limited to apps from one developer team [U].
+
+**Checked and corrected**
+1. **Grid snapping to 0.1 degree: do not do it.** I measured it with our engine for Cumming, GA over 368 days (2027-01-01 to 2027-12-31, JPL backend, upper-limb sunrise with refraction) [T]:
+
+   | Location used | Sunrise and sunset shift vs exact coordinates |
+   |---|---|
+   | Rounded to 0.1 degree (34.2, -84.1), 3.6 km away | 8 to 11 s earlier, every day |
+   | Worst corner of a 0.1 degree cell (0.05 degree off on both axes, about 7 km) | 5 to 19 s |
+   | Rounded to 1 degree (34.0, -84.0) | 0 to 65 s |
+
+   Tithi, nakshatra, yoga and karana boundaries are **geocentric**: they do not depend on where you stand at all, only the sunrise and sunset and the windows built from them (Rahu Kalam, Abhijit, Pradosha, Brahma Muhurta, the Vedic clock) shift. So snapping cannot move a tithi end, but it moves the *sunrise it is compared with*. Over the year, 15 limb ends fell within 10 minutes after sunrise at the exact location, and **2 fell within 20 seconds** (a yoga end 2 s after sunrise on 4 May 2027 and a karana end 14 s after sunrise on 17 June 2027). A shift of 10 to 19 s in the other direction would change the name shown at sunrise on those days. No tithi end was within 77 s of sunrise in that year; by arithmetic (a tithi ends about once a day, so a 30 second window around sunrise is hit on about 0.035 percent of days) a tithi flip near sunrise is a once-in-eight-years event for one city, but a festival day can depend on it, and it would be wrong for that city with nobody able to tell. The visible cost is also real: sunrise and sunset would not match Drik's minute for the user's own city on some days, and the Vedic clock values shift by a few pala.
+   - **What to do instead:** key the cache by **a place record** (a city id from your city index, with exact coordinates, elevation and zone), not by rounded GPS. When the user taps "use my location", snap to the **nearest named city** if one is within a few kilometres (this is how Drik works too, and the app tells the user which city was used); otherwise use the exact coordinates and compute for those, uncached by the CDN. The CDN then caches by city id, which gives the same high hit rate the suggestion wants for metro areas, with no precision loss.
+   - Rounding does help privacy: Apple defines coarse location as "lower resolution than a latitude and longitude with three or more decimal places" [V, App privacy details], so even two decimals counts as coarse. Sending a city id instead of coordinates is better still, because the server learns only a city.
+2. **Widget limits.** The suggestion says widgets have "strict 30 MB memory limits". I did not find a number on the Apple pages I read; the 30 MB figure is widely repeated [U], so measure the widget extension in Instruments rather than rely on it. What Apple says on the pages I read: a refresh budget of 40 to 70 reloads a day for a widget the user views often, timeline entries at least about 5 minutes apart, widgets render in a separate process and are not continually active [V]. The conclusion (do not run heavy astronomy in the widget) stands for the *Skyfield* path, but not for the whole idea: Swiss Ephemeris is plain C and the Chebyshev table path (4.3) is a few multiplications, so an on-device core is plausible in a widget. That keeps the phase 5 plan open.
+3. **Payload size.** Claimed: about 1.2 KB per day gzipped, under 110 KB for 90 days. My measurement of our real day record is 3.2 KB pretty-printed and 840 bytes gzipped, with the four limbs and sun times but not yet the windows and observances [T]. Adding those will land near the claim, so the claim is plausible; I have not built the compact record. At about 1 KB per day a year is about 365 KB, still small.
+4. **Sample JSON values.** Its numbers are illustrative and do **not** match our verified Cumming, GA output for 16 Dec 2026. Its sunrise is 12:34:12Z (07:34:12 EST) against our 07:35:46 EST; its Saptami ends 19:42:10Z (14:42 EST) against our 12:16:21 EST (17:16:21Z), which also matches Drik to the minute; its Purva Bhadrapada ends 01:12:30Z on 17 Dec (20:12 EST on the 16th) against our 05:00:55 EST on 17 Dec. Use our real output (sections 6.5 and the PR's `engine` output) for the schema and tests, never those numbers.
+5. **Significant-location-change sync.** The suggestion refreshes the cache on significant location changes. That monitoring needs background location, which means "Always" permission and a background mode. Guideline 5.1.5 says to use Location Services "only when it is directly relevant to the features", and 5.1.1(iii) asks apps to request only data relevant to core functionality (both [V]). A panchang for a saved city does not need background tracking. **Do not use it**: ask for "When In Use", offer city search, and let the user switch the active city.
+6. **Background refresh is not a guarantee.** `BGAppRefreshTask` is scheduled with an earliest date (Apple's example says "Fetch no earlier than 15 minutes from now") and the system decides when to launch the app [V, UIKit article]; the main app registers the task, a widget extension may schedule it, and the task identifiers must be listed in `Info.plist` [V]. So the "top up when fewer than 14 days remain" rule is the minimum, not the plan: keep **at least 60 days** of cache, top up on every foreground launch, and treat the background task as a bonus. Apple's page did not give a time limit for the task; I did not find one.
+7. **Shared SQLite in an App Group** needs care when two processes (app and widget) read and write: use SwiftData or SQLite in WAL mode, keep transactions short, and have the app be the only writer [U]. A database lock held while the app is suspended can get the app terminated [U]. Test with the widget refreshing during a sync.
+
+**Changes this input makes to the plan**
+- Add `GET /v1/panchang/range?place=<id>&from=&to=` (UTC timestamps plus zone id) and cache by place id; no decimal rounding.
+- Add a nearest-city step for GPS (new decision 11).
+- Widgets: build the timeline from the store with one entry per transition, as proposed.
+- New rule: no background location.
+
 ## 7. Phased roadmap
 
 No dates, because the size depends on how many festivals and traditions you want in v1.
@@ -231,7 +268,7 @@ No dates, because the size depends on how many festivals and traditions you want
 - **Phase 0, decisions** (section 9): engine, first sampradaya, v1 cities, subscription shape.
 - **Phase 1, service on the existing engine.** Wrap `engine/` in an API (daily, month, year, place search) with the day-record schema above, and a cache so no request recomputes. Add golden test files (a month for 5 cities from both engines). Add the Chebyshev table build as a script in `tools/` and use it in the service to cut compute (4.3). Fix: `python -m engine --json` crashed with the JPL backend because a numpy boolean is not JSON serialisable; I fixed it in this PR (`engine/core.py`).
 - **Phase 2, calendar logic.** New moons, Sankrantis, month naming, adhika and kshaya detection, Amanta and Purnimanta labels. Then the rule engine with about 20 high-value observances (Ekadashi, Pradosha, Sankashti, Purnima, Amavasya, Sankranti, Diwali, Ugadi, Janmashtami, Vaikuntha Ekadashi, the Tamil months' key days), each citing a source from the register, with a tradition switch. Validate against Drik and against the sampradaya source on the same dates, and record disagreements in a table.
-- **Phase 3, iPhone and iPad app v1.** SwiftUI, local store (SwiftData or SQLite) fed by the API, prefetch 13 months per saved city, month grid and day view, iPad split view, Vedic clock toggle, city search, StoreKit 2 subscriptions with a trial, local notifications for the next 60 events, WidgetKit widgets reading the same store. Accessibility and the language setting from the capabilities doc.
+- **Phase 3, iPhone and iPad app v1.** SwiftUI, local store (SwiftData or SQLite, in an App Group so widgets share it) fed by the API, prefetch 13 months per saved city (never less than 60 days), month grid and day view, iPad split view, Vedic clock toggle, city search, StoreKit 2 subscriptions with a trial, local notifications for the next 60 events, WidgetKit widgets reading the same store. Accessibility and the language setting from the capabilities doc.
 - **Phase 4, MCP server and developer API.** MCP tools mirroring the API (`get_panchang`, `get_month`, `find_festival`, `search_city`), API keys, rate limits, and a separate billing on the web (section 5).
 - **Phase 5, on-device core.** Swift port of the day-record logic using the tables; the unit tests load the golden files from phase 1 and fail on any difference of more than a second. Then local compute for any city, widget timelines without network, and Live Activity countdowns. Vakya mode and Android fit here or after.
 
@@ -256,9 +293,11 @@ No dates, because the size depends on how many festivals and traditions you want
 8. **Android:** soon (favours a Rust or C core) or later (Swift port is fine)?
 9. **Languages for v1:** English only, or English plus Tamil and Hindi?
 10. **Licence for this repo:** private or open source? It decides whether the Swiss AGPL route is even discussable.
+11. **GPS handling:** snap to the nearest named city within a few kilometres and say so (recommended, no rounding), or always use exact coordinates? Rounding to a decimal grid is not recommended (6A).
+12. **App Store readiness:** accept the checklist in `docs/app-store-compliance-checklist.md` as the gate for submission, and decide whether v1 includes horoscope or birth-chart features (guideline 4.3(b) puts "fortune telling" among crowded categories, see that doc).
 
 ## 10. What I checked and what I did not
 
-Read today: the Swiss Ephemeris `LICENSE` and Astrodienst pages (swephinfo_e, sweph_e, swephprice); jyotisha `LICENSE.txt` and xalen `LICENSE` and README on raw GitHub; Apple's App Review Guidelines (first 100,000 characters), WidgetKit "Keeping a widget up to date", WidgetKit location article, and ActivityKit "Displaying live data with Live Activities"; the `skyfield-data` wheel contents; file sizes of the three Swiss data files. Ran: one Chebyshev fit experiment (2027 only, a throwaway script not committed) and the engine's day output for JSON size.
+Read today: the Swiss Ephemeris `LICENSE` and Astrodienst pages (swephinfo_e, sweph_e, swephprice); jyotisha `LICENSE.txt` and xalen `LICENSE` and README on raw GitHub; Apple's App Review Guidelines (first 100,000 characters), WidgetKit "Keeping a widget up to date", WidgetKit location article, and ActivityKit "Displaying live data with Live Activities"; the `skyfield-data` wheel contents; file sizes of the three Swiss data files. Ran: a one-year grid-snapping comparison against our engine (368 days, throwaway script, not committed) and one Chebyshev fit experiment (2027 only, a throwaway script not committed) and the engine's day output for JSON size.
 
-Not read: the Swiss Professional contract, the remaining 20,000 characters of the guidelines, Apple's External Purchase and StoreKit pages, drik-panchanga and PyJHora sources (access), any Vakya table source, any SriVaishnava Ekadashi or festival rule source.
+Not read: the Swiss Professional contract, 5.2 in full (only a summary came back), Apple's External Purchase and StoreKit pages, drik-panchanga and PyJHora sources (access), any Vakya table source, any SriVaishnava Ekadashi or festival rule source.
