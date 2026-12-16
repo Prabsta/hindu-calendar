@@ -87,7 +87,7 @@ The sankalpam is a long formulaic sentence with slots for place, date, performer
 
 ## 3.6 Variants: how traditions differ
 
-Never fork the whole ritual for a small difference. A step has an optional **variants** list keyed by `sutra`, `veda_shakha`, `sampradaya`, `region` or `family_override`. Resolution order [D]:
+Never fork the whole ritual for a small difference. A step has an optional **variants** list keyed by `sampradaya`, `sub_tradition`, `mutt_authority`, `veda`, `shakha`, `sutra`, `region` or `family_override` (the first three added after the Gemini comparison, doc 07 section 7.14). Resolution order [D]:
 
 1. The user's **family override** (set by the user or their priest, "we do it this way").
 2. Matching variant for the user's sutra, shakha and sampradaya.

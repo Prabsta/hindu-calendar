@@ -9,6 +9,8 @@ Tags: [V] verified, [U] unverified from memory, [D] design proposal, **[G]** a c
 
 Everything below treats Gemini's tradition claims as **suggestions to test**, not facts. Section 7.9 lists what a scholar must confirm.
 
+A later, text-free Gemini comparison infographic ("Vadhyar AI: Iyer vs Iyengar vs Madhwa") was added the same day and is covered in section 7.14. Its claims are also unverified.
+
 ## 7.2 What I adopt from the material (it is good)
 
 | Idea | Why it fits |
@@ -165,3 +167,69 @@ These are product and ethics risks; I did not find an Apple rule that deals with
 6. **Voice**: scholar recordings for mantras only, and system speech for explanations?
 7. **Languages for v1** among English, Tamil, Telugu, Kannada, Malayalam, Hindi, Sanskrit (the same as doc 06 decision 12).
 8. **Is the name "Vadhyar" with an AI label right**, or a name like "Vadhyar assistant"? (doc 06 decision 4)
+
+## 7.14 Second Gemini input: the "Iyer vs Iyengar vs Madhwa" comparison (added 2026-12-16)
+
+One more AI-generated infographic arrived with no text. It is a comparison table with a portrait for each tradition. **Everything in it is [G], unverified.** I read the image directly [V that this is what it shows].
+
+### What it claims
+
+| Parameter | "Iyer (Smartha)" | "Iyengar (Sri Vaishnava)" | "Madhwa (Dvaita)" |
+|---|---|---|---|
+| Opening greeting and lineage | Namaskaram; Ganesha (Shuklambaradharam) and Shankaracharya, Kanchi-Sringeri Mutt | Sevikkiren / Namaskaram; Vishvaksena, Azhwars, Ramanujacharya; Ahobila and Parakala Mutt | Namaskara; Vayu, Madhwacharya, Udupi Ashta Mathas, Raghavendra and Uttaradi Mutt |
+| Sankalpam closing intent | "Sri Parameshwara prityartham" (or the Smartha ishta devata) | "Sri Bhagavad / Sriman Narayana prityartham" (Bhagavata kainkarya) | "Sri Madhvantargata Bharati Ramana Mukhyapranantargata Sri Krishnarpanamastu" |
+| Calendar and tithi rules | Smartha Panchangam; arunodaya-viddha Ekadashi allowed | Vaishnava Panchangam; strict shuddha Ekadashi; Dwadashi parana windows | Madhwa / Vaishnava Panchangam; "Drik Ganitha" and mutt rules for Ekadashi and Shraddha |
+| Liturgical language mix | Pure Sanskrit mantras with Tamil or regional step explanations | Sanskrit Vedic mantras plus Tamil Divya Prabandham pasurams | Sanskrit Vedic mantras plus Tantrasara Sangraha and Sadachara Smriti |
+| Ritual nuances | Single namaskaram; Apastamba or Bodhayana darbha and tarpanam steps | Even-numbered (2 or 4) seva / namaskaram; Perumal prasadam etiquette | Mudra and tilaka application steps; distinct Rishi, Deva and Pitru tarpanam |
+
+### Assessment (all [U]; a scholar decides)
+
+- **Plausible directions, still to confirm**: Smartha and Vaishnava Ekadashi differ in how a Dashami-touched dawn is treated, which fits what `docs/ios-app-architecture.md` 6.2 already notes as a hypothesis; Tamil Divya Prabandham recitation is characteristic of SriVaishnava practice; the Madhwa texts named do exist as Madhwa texts as far as I know; a "Krishnarpanamastu" closing is a familiar Madhwa form. These are directions, not rules.
+- **Over-simplified**: one table cell per community hides real variety (sub-sect, mutt, family custom, region). The same infographic itself implies that, by listing mutts.
+- **Looks wrong or mixed**: "Kanchi-Sringeri Mutt" joins two different Smartha mutts into one name; "Sevikkiren" (seen before, 7.8) is not a salutation I recognise; the SriVaishnava mutts listed (Ahobila, Parakala) are, as I understand it, Vadakalai-associated, so the cell would be wrong for Thenkalai users [U]; "even-numbered namaskarams" and "single namaskaram" are stated as sampradaya rules and I cannot confirm them; "Apastamba or Bodhayana" appears only in the Smartha column although these sutras are followed in other traditions too [U], which contradicts the Veda-shakha-sutra separation in 7.3.
+
+### Conflicts with the earlier Gemini material
+
+| Item | First infographic and pasted text | This infographic | Consequence |
+|---|---|---|---|
+| Iyengar tilaka | White U-shaped urdhva pundra with a red central streak | A red vertical line only | The generator is inconsistent on the marks themselves, which supports the recommendation not to ship generated art |
+| Madhwa tilaka | Two white gopichandana lines, a black central streak and a round dot | A single black vertical line framed in white | Same |
+| Madhwa attire | Saffron-orange | Off-white, like the other two | Same |
+| Faces | Three different elderly men | Three near-identical faces with glasses | Same: the base character is not stable between generations |
+| Smartha greeting | "Namaskaram"; "Parameshwara prityartham" | Adds Ganesha (Shuklambaradharam) and "Kanchi-Sringeri Mutt" | Liturgy mixed with greeting |
+| SriVaishnava closing | "Bhagavad prityartham" | "Sri Bhagavad / Sriman Narayana prityartham (Bhagavata kainkarya)" | Different wording for the same item |
+| Madhwa closing | "Sri Krishnarpanamastu" | The long form "Sri Madhvantargata Bharati Ramana Mukhyapranantargata Sri Krishnarpanamastu" | Two forms; scholar to say which is the closing and in which context |
+| Drik and Vakya | An independent profile choice (parameter 4) | "Drik Ganitha" appears only in the Madhwa column | Implies other traditions are not Drik. Method (Drik or Vakya) and authority (a named almanac or mutt) are separate settings; keep them separate |
+| Sutras | Listed by Veda in general | Attached to the Smartha column | Same problem as above |
+| Labels | Iyer, Iyengar, Madhwa | Same | Confirms the community-label concern in 7.3 item 1 |
+
+None of the earlier sections change, but this input sharpens three of them: variants must be keyed by **sampradaya, sub-tradition and mutt authority**, not by community (doc 03 section 3.6 gets a `mutt_authority` key); closing intents are **sankalpam content** (doc 03 section 3.5), not greetings; and the practices that depend on a guru (mudra application, prostration counts) should be shown as "follow your guru and family custom", never as app-set rules.
+
+### Added to the scholar checklist (continues the table in 7.9)
+
+| # | Claim [G] | What to confirm |
+|---|---|---|
+| 15 | Smartha practice allows an Ekadashi that is "arunodaya-viddha" (touched by Dashami at the pre-dawn period) | The exact Smartha rule and its source; arunodaya length; exceptions. This feeds the `viddha` rule kind in `docs/ios-app-architecture.md` 6.2 |
+| 16 | SriVaishnava practice requires "strict shuddha Ekadashi" and uses Dwadashi parana windows | The exact rule, which almanac applies (for example the Ahobila Mutt calculator named in the source register), the parana window definition, and whether Vadakalai and Thenkalai differ |
+| 17 | Madhwa follow a "Madhwa / Vaishnava" panchangam with mutt rules for Ekadashi and Shraddha | Which almanac and which mutt; whether Uttaradi, Raghavendra, Vyasaraja and Udupi mutts differ |
+| 18 | "Drik Ganitha" is tied to the Madhwa column | Whether Drik or Vakya is what each tradition uses, and whether the choice is by tradition, by region or by family (7.3 and doc 07 parameter 4) |
+| 19 | Smartha lineage opening mentions Ganesha (Shuklambaradharam) and "Kanchi-Sringeri Mutt" | The correct opening sequence for Smartha rituals, and the correct treatment of the two mutts (Kanchi and Sringeri are different institutions [U]) |
+| 20 | SriVaishnava opening mentions Vishvaksena, Azhwars, Ramanujacharya, Ahobila and Parakala Mutt | The correct sequence and its sub-sect variants (Vadakalai versus Thenkalai and their mutts) |
+| 21 | Madhwa opening mentions Vayu, Madhwacharya, the Udupi Ashta Mathas, Raghavendra and Uttaradi Mutt | The correct sequence, and which lineage a user names depends on their own mutt |
+| 22 | Sankalpam closing intents per tradition (three phrases above) | The exact wording and the context each is used in, as content for doc 03, not copied from Gemini |
+| 23 | Smartha mantras are Sanskrit with "Tamil or regional step explanations" | Whether regional explanation is appropriate and in which language registers |
+| 24 | SriVaishnava liturgy mixes Sanskrit Vedic mantras with Tamil Divya Prabandham pasurams | Which pasurams for which ritual, the recitation order and Vadakalai versus Thenkalai differences; **content rights and the recorded-audio plan for the Prabandham** (doc 03 3.4); script handling for Tamil verse |
+| 25 | Madhwa liturgy cites Tantrasara Sangraha and Sadachara Smriti | Whether these are the right sources, which sections, and which editions are usable |
+| 26 | Smartha "single namaskaram" and SriVaishnava "even-numbered (2 or 4) seva / namaskaram" | Whether these are real rules, for which occasions, and whether the app should state them at all |
+| 27 | "Perumal prasadam etiquette" | What it is, whether it is a rule or a custom, and whether it belongs in the app |
+| 28 | Madhwa "mudra and tilaka application steps" | Mudra dharana is a sacrament-like practice with a guru [U]. Should the app describe it? My recommendation: **do not instruct**, only mention and refer to the guru |
+| 29 | Madhwa "distinct Rishi, Deva and Pitru tarpanam" order | The order and how it differs from the Smartha and SriVaishnava procedures (this is core content for the first rituals in doc 03 3.8) |
+| 30 | Apastamba and Bodhayana "darbha and tarpanam steps" under Smartha | That these are sutra-level facts, not a Smartha-only rule; the sutra to which each step belongs |
+
+### Added design implications
+
+1. **Variant keys** in doc 03 section 3.6 grow to: `sampradaya`, `sub_tradition`, `mutt_authority`, `veda`, `shakha`, `sutra`, `region`, `family_override`. The resolver order stays the same (family override first).
+2. **Do not build a "tradition table" feature from this infographic.** It is a marketing summary. The real variation lives in the reviewed ritual and rule data.
+3. **Guru-dependent practices** get a content type "refer to guru" (shown, not instructed) so the Vadhyar's humility behaviour has something to point at (7.5).
+4. **Divya Prabandham** is a distinct content corpus (Tamil verse with recited audio) with its own licence and script questions; plan it as a separate content pack, not part of the first ritual set unless Prab's first tradition is SriVaishnava and scholars prioritise it.
+5. **Panchangam method and authority** stay separate profile settings (7.4 row 4).
