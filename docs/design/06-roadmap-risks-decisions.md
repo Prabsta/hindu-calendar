@@ -1,5 +1,7 @@
 # 6. Roadmap, risks and decisions for Prab
 
+> Update 2026-12-16: v1 is being narrowed to the 80% case. See [11-v1-scope-80-percent.md](11-v1-scope-80-percent.md) for the revised roadmap (sandhyavandanam first) and [12-animated-sandhyavandanam.md](12-animated-sandhyavandanam.md). The phase table below is the earlier version.
+
 Tags: [V] verified, [U] unverified, [D] design proposal. No dates: sizes depend on how many scholars you can recruit and which tradition goes first.
 
 ## 6.1 Phased roadmap

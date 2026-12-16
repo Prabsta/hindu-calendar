@@ -20,6 +20,8 @@ The app is built like MyFitnessPal: the **calendar is the home screen**, and eve
 | [08-vagdhenu-evaluation.md](08-vagdhenu-evaluation.md) | Can Vāgdhenu and Vāgbodhinī serve the Vadhyar's recitation, scripts and languages, Vedic accents, licences, competitors, scholar checklist | Added 2026-12-16 |
 | [09-vedic-chant-audio-options.md](09-vedic-chant-audio-options.md) | Options for correct Vedic chant audio with svara: recordings, archives, datasets, TTS and cloning, pitch scoring, apps, scholar questions | Added 2026-12-16 |
 | [10-government-and-academic-vedic-resources.md](10-government-and-academic-vedic-resources.md) | Indian government and academic Vedic resources: terms, experimental projects, scholar and recording partners, shortlist, draft outreach note | Added 2026-12-16 |
+| [11-v1-scope-80-percent.md](11-v1-scope-80-percent.md) | Narrow v1 to the 80%: Taittiriya Yajurveda first, SriVaishnava then Tamil Smartha, first rituals, what to cut, revised roadmap and decisions | Added 2026-12-16 |
+| [12-animated-sandhyavandanam.md](12-animated-sandhyavandanam.md) | How the avatar teaches sandhyavandanam by animation: sources and where they disagree, worked step list, animation formats, accessibility, scholar sign-off | Added 2026-12-16 |
 
 It builds on what is already in the repository: `docs/ios-monthly-panchang-capabilities.md` (what the month screen shows), `docs/panchangam-source-register.md` (who publishes panchangams), `docs/ephemeris-feasibility-spike.md` and `docs/jpl-backup-engine.md` (the calculation engines), and the open pull request #5 (`docs/ios-app-architecture.md` and `docs/app-store-compliance-checklist.md`). This design reuses that architecture's **day record** (the JSON for one day at one place) as its input.
 
