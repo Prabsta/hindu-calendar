@@ -46,6 +46,19 @@ Design rules [D]:
 4. **Names of the departed** in ritual form often differ from everyday names; store both.
 5. **Eligibility flags are user-set facts, never inferred** (initiated or not, who is the eldest son, who performs). The app does not infer eligibility from gender or age.
 
+## 2.2a The six personalisation parameters (added 2026-12-16)
+
+Prab's Gemini-derived list of six onboarding parameters maps onto this model as below (full discussion and the critique of the source in doc 07, section 7.4):
+
+1. **Sampradaya and sub-tradition or mutt**: `sampradaya`, `sub_tradition` (Vadakalai, Thenkalai, other), optional `mutt_or_guru_lineage`. Use sampradaya names in the UI, not community names. Region (for example regional Smartha) is a separate field.
+2. **Veda, shakha, sutra** as **three separate optional fields** (the Gemini list merges them). Veda is the corpus, shakha the school or recension, sutra the ritual manual [U].
+3. **Gotra and pravara** per person (above).
+4. **Calendar**: `calendar.mode` (drik or vakya), `calendar.authority`, and place. Vakya waits for the Vakya backend.
+5. **Display script and explanation language**, kept **independent of recitation style** (which scholar's audio set is played).
+6. **Experience level** (beginner or experienced), changeable per ritual; it changes presentation only, never the content of a step or mantra.
+
+Added: `recitation_audio_set`, `avatar_mode`, `avatar_marks` (user's own choice, including none). These are preference data, not lineage facts, and are stored on the device like the rest of the profile. They are also **sensitive**: an avatar with sectarian marks, shown in a widget or notification, would disclose the user's belief to anyone who sees the screen, so the avatar stays inside the app by default.
+
 ## 2.3 Onboarding without an interrogation
 
 The profile is built progressively [D]:

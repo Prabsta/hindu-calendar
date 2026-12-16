@@ -16,6 +16,7 @@ The app is built like MyFitnessPal: the **calendar is the home screen**, and eve
 | [04-ai-vadhyar.md](04-ai-vadhyar.md) | How the AI Vadhyar is built so that it is useful and does not invent mantras | (4) |
 | [05-app-store-and-privacy.md](05-app-store-and-privacy.md) | Apple rules for an AI assistant, religious content, sensitive data, minors | (5) |
 | [06-roadmap-risks-decisions.md](06-roadmap-risks-decisions.md) | Phases, risks, and the decision list for Prab | (6) |
+| [07-avatar-and-personalization.md](07-avatar-and-personalization.md) | The Vadhyar's face, voice and personalisation (sampradaya, Veda, language, experience level); critique of the Gemini suggestions | Added 2026-12-16 |
 
 It builds on what is already in the repository: `docs/ios-monthly-panchang-capabilities.md` (what the month screen shows), `docs/panchangam-source-register.md` (who publishes panchangams), `docs/ephemeris-feasibility-spike.md` and `docs/jpl-backup-engine.md` (the calculation engines), and the open pull request #5 (`docs/ios-app-architecture.md` and `docs/app-store-compliance-checklist.md`). This design reuses that architecture's **day record** (the JSON for one day at one place) as its input.
 
@@ -24,6 +25,7 @@ It builds on what is already in the repository: `docs/ios-monthly-panchang-capab
 - **[V]** I read it on a primary page during this task (Apple's App Review Guidelines, fetched 2026-12-16; the Claude API skill's reference tables, cached 2026-11-03).
 - **[U]** From memory or general knowledge, **not verified**. Every statement about Hindu tradition is [U] unless it cites a source, because no scholar has reviewed this design yet. Treat those as hypotheses for a scholar to confirm or correct.
 - **[D]** A design choice or proposal of mine, not a fact.
+- **[G]** (doc 07 only) A claim from the Gemini material Prab shared; unverified.
 
 ## Words you will see
 

@@ -12,7 +12,7 @@ It fits around the phases in `docs/ios-app-architecture.md` section 7 (engine se
 | **1. Calendar core (architecture phases 1 to 3)** | A useful panchang app | Service, day record, month grid, Vedic clock, widgets, notifications, subscription | No | The engine's rule data is validated for the first tradition |
 | **2. Observance resolver and profile** | "What should I do today" | Resolver, rule packs for nitya, vratas, Amavasya, festivals; profile and ancestors with tithi conversion; daily log and rhythm view | No | Resolver agrees with a published almanac for a year in 3 cities for the first tradition |
 | **3. Ritual library and guided mode (deterministic)** | Walk through a ritual | Ritual schema, content pipeline, 5 to 10 reviewed rituals, mantra cards with audio, sankalpam renderer, voice commands, offline | **No AI yet** | Scholars approve rendering of the sankalpam for real profiles |
-| **4. AI Vadhyar v1 (Ask and explain)** | Questions with citations | Server orchestrator, retrieval, tools, consent screen, report control, evaluation harness | Yes | Gold-set gates (doc 04 4.9) pass for each covered ritual |
+| **4. AI Vadhyar v1 (Ask and explain)** | Questions with citations and a presence | Experience-level pacing, recitation audio sets and (voice or abstract) avatar from doc 07; server orchestrator, retrieval, tools, consent screen, report control, evaluation harness | Yes | Gold-set gates (doc 04 4.9) pass for each covered ritual |
 | **5. Personalised Plan and ancestors depth** | "Prepare me for my father's Shraddha" | Plan mode, checklist, Mahalaya, family overrides, household export | Yes | Scholar sign-off on the plan outputs |
 | **6. More traditions, languages, life events** | Reach | Smartha, other sutras, Tamil and Hindi, life-event muhurta planner, family sharing, optional human-scholar escalation | Yes | Each new tradition has its own scholar set and eval |
 | **7. Service for your other apps** | MCP and API | Expose calendar and observance tools via MCP and API (architecture phase 4); a Vadhyar API is a separate decision because of liability and cost | Maybe | Separate billing, and the rules in `docs/ios-app-architecture.md` section 5 |
@@ -37,6 +37,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 | R12 | Licensing of texts and audio | Medium | Medium | Rights register, public-domain or commissioned content only |
 | R13 | Single-person bottleneck (no scholars or engineers to review) | Medium | High | Decide staffing early (decision 5) |
 | R14 | Everything tagged [U] in these docs is wrong | Medium | Varies | A scholar reads docs 01 to 03 first and corrects them before build |
+| R15 | An avatar with sacred marks is judged disrespectful or wrong, or discloses belief in a widget | Medium | Medium to high | Doc 07 section 7.10: default to voice or abstract avatar, scholar-approved artwork, avatar in app only |
 
 ## 6.3 Decisions for Prab
 
@@ -59,6 +60,9 @@ Recommended answers are in **bold** where I have one.
 15. **Open or closed repo for content**: scholars may want credit and a say over reuse; the licence choice (open data, closed, attribution) affects partnerships and the Swiss AGPL question already raised in PR #5.
 16. **Kids and families**: confirm that v1 is adult-only with parent-entered child records, no child accounts.
 17. **Whether to include horoscope or muhurta advice** in v1 given the App Store 4.3(b) risk (PR #5 decision 12). **Leave out of v1**.
+18. **Avatar default** (doc 07 section 7.10): voice and text only, an abstract lamp-style character, or a commissioned illustrated vadhyar with sampradaya marks. **Voice and text by default, illustrated avatar as an opt-in after scholar-approved artwork exists**.
+19. **Community words in onboarding**: use sampradaya names only (Smartha, SriVaishnava, Madhwa) and not Iyer or Iyengar. **Sampradaya names only**.
+20. **First tradition scope for the personalisation layer**: one tradition (recommended) or the three in the Gemini material.
 
 ## 6.4 What I recommend doing next, in order
 

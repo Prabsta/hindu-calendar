@@ -17,6 +17,8 @@ A real family vadhyar does four things: **knows** the texts and his school's pra
 
 The AI is **not** a source of religious authority. The UI says so plainly, and the app's tone is that of a knowledgeable assistant who reads from approved procedures, not a priest who rules on them [D].
 
+The Vadhyar's face, greetings, voice and the six personalisation parameters are in `07-avatar-and-personalization.md`. This document covers how the AI works; doc 07 covers how it presents.
+
 ## 4.2 Architecture
 
 ```
