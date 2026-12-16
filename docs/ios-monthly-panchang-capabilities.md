@@ -117,6 +117,58 @@ Below the grid: "December 2026 Festivals" as date, weekday, names (multiple per 
 e.g. Utpanna Ekadashi, Ravi Pradosh Vrat, Darsha Amavasya, Anvadhan, Dhanu Sankranti,
 Gita Jayanti, Mokshada Ekadashi, Dattatreya Jayanti, Akhuratha Sankashti.
 
+## 2a. City selection and location resolution (core capability)
+
+Every panchang value depends on place: sunrise, sunset, moonrise and moonset differ by
+city, and because the Hindu day runs sunrise to sunrise, the tithi, nakshatra and festival
+dates themselves can shift between cities. Drik states that a calendar made for one city is
+not valid for another. So choosing a city is the main input of the whole product.
+
+### How the Drik page does it
+- A city search box ("Enter City Name", autocomplete) in the header; the chosen city name is
+  shown on the month page and the day panel ("New Delhi, India", "Current Timezone: +05:30").
+- Choosing a city loads a **Geographic Details** record, for New Delhi:
+  latitude 28.63576 N, longitude 77.22445 E, elevation 212 m, Olson timezone Asia/Kolkata,
+  UTC offset +05:30, current abbreviation IST. All panchang is then computed from it.
+- Timings note: "local time of the city with DST adjustment (if applicable)", so the app
+  must apply the city's daylight-saving rules for each date, not just a fixed offset.
+- **Add City / custom city** for places not in the database or to correct a city's data:
+  city, state, country (2 to 50 characters), elevation, latitude and longitude (degrees,
+  minutes, seconds plus N/S and E/W), Olson timezone name (for DST rules) and timezone
+  offset. Saved to the account if signed in, otherwise only in the browser.
+- A Location Search page, a Geographic Details page, and per-country sitemaps.
+- Elevation can be switched on or off in calculations (a few minutes' difference in
+  sunrise and sunset), and sunrise can be top-edge or middle-limb of the sun.
+
+### What the iOS app must support
+1. City search with autocomplete over a worldwide places database, returning name, state,
+   country, latitude, longitude, elevation, and IANA timezone.
+2. "Use my current location" via Core Location, reverse-geocoded to a city, with permission
+   handling and a manual fallback.
+3. Resolve and store, per city: coordinates, elevation, IANA timezone id (not just an
+   offset), and display name. Timezone rules (DST, historical changes) come from the
+   system tz database so past and future dates are right.
+4. Custom city: manual entry of name, latitude, longitude, elevation and timezone, for
+   unlisted places and corrections.
+5. Multiple saved cities (home, parents, temple, travel) with a quick switcher, and a
+   per-city default; a "date in another city" comparison view is a useful extra.
+6. Recompute and re-render the month, day, widgets and all scheduled notifications when
+   the city changes (notifications use that city's local times).
+7. Show the active city and timezone prominently on every panchang screen, and handle
+   locations at high latitudes where the sun may not rise or set.
+8. Persist offline; ship a compact city index or cache recent lookups so the app works
+   without network.
+
+### Service and MCP API
+Every call takes a **location** as input, in either form:
+- `city` (name or id from a city search endpoint), or
+- explicit `latitude`, `longitude`, `elevation`, `timezone` (IANA id).
+The service should offer a city search tool that returns candidates with id, display name,
+coordinates, elevation and timezone, and a tool to resolve a city id to full details. All
+panchang tools (month, day, festivals, Ghati conversion) accept the location plus options
+and return the resolved location and the timezone offset used for each date in the response,
+so the client can verify what was computed.
+
 ## 3. Controls and settings on the page
 
 | Control | What it does | iOS equivalent |
@@ -130,7 +182,7 @@ Gita Jayanti, Mokshada Ekadashi, Dattatreya Jayanti, Akhuratha Sankashti.
 | Switch to Vedic / Modern Clock | see section 1 | top-level control |
 | Modern / Classic Theme | visual theme | light, dark, app themes |
 | 12 / 24 / 24 Plus Hour | clock format | setting |
-| Location | city search, "Add New Location" with lat, long, tz | Core Location plus city search plus manual entry |
+| Location | city search resolving coordinates, elevation, timezone; "Add New Location" with lat, long, tz | see section 2a |
 | Language | English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit (beta), Tamil, Telugu; localized numerals option | localization with a language and numeral setting |
 | Sunrise type | Edges (top of sun) vs Middle limb | advanced setting, affects every timing |
 | Elevation | include or ignore location elevation | advanced setting |
@@ -180,7 +232,7 @@ retrograde and combustion; Ravi Pushya, Ganda Mool, Dwipushkar, Ravi Yoga, Panch
 
 ## 7. Implications for the hosted service (MCP and subscription)
 - Endpoints: month grid, day detail, festivals by range, conversions (modern to Ghati).
-- Every request takes location (lat, long, tz, elevation) and options (amanta or purnimanta,
+- Every request takes a city id or location (lat, long, tz, elevation); see section 2a; and options (amanta or purnimanta,
   sunrise type, ayanamsha, clock system, regional arithmetic).
 - Return structured transitions (tithi, nakshatra, yoga, karana change instants) so the
   client formats them; do not return pre-formatted strings only.
