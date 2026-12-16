@@ -107,7 +107,7 @@ Differences from doc 06: sandhyavandanam becomes the first ritual (it was one of
 
 ## 11.6 Decisions for Prab
 
-1. **Veda order:** Taittiriya Krishna Yajurveda first, Rig as wave 1b after a Rig scholar is found. **Recommended.** (Alternative: both at once, which roughly doubles scholar work.)
+1. **Veda order: decided by Prab on 2026-12-16: Taittiriya Krishna Yajurveda first, Rig as wave 1b after a Rig scholar is found.** (The alternative, both at once, would roughly double scholar work.)
 2. **Sutra for v1:** let the first scholar choose; my guess is Apastamba [U].
 3. **First ritual:** sandhyavandanam, morning first. **Recommended.**
 4. **Defer thithi and the family graph** until after the three first rituals. **Recommended.**
