@@ -135,7 +135,7 @@ These are product and ethics risks; I did not find an Apple rule that deals with
 | **B. Abstract symbol character** | An abstract figure or lamp whose flame animates by state, with subtle sampradaya-neutral cues | Low risk, still expressive | Less relatable |
 | **C. Illustrated vadhyar (Gemini's idea)** | A commissioned, scholar-checked illustration with marks per sampradaya, labelled AI | Warm, memorable, matches Prab's vision | Highest respect and review risk; recurring art and review cost |
 
-**Recommendation [D]**: ship **A as the default**, build the avatar layer so **C is an opt-in** that is released **only after** scholar-approved artwork exists for the user's tradition, and keep it off widgets and notifications. This delivers the personality Prab wants, as an option, without making the first release depend on a sensitive artwork review. Prab's call (decision card).
+**Prab's decision (2026-12-16): Option C, "Illustrated, tilaka per sampradaya"** (see 7.15). My original recommendation, kept for the record, was: ship **A as the default**, build the avatar layer so **C is an opt-in** that is released **only after** scholar-approved artwork exists for the user's tradition, and keep it off widgets and notifications. This delivers the personality Prab wants, as an option, without making the first release depend on a sensitive artwork review. Prab's call (decision card).
 
 ## 7.11 App Store and content-review angle
 
@@ -157,9 +157,25 @@ These are product and ethics risks; I did not find an Apple rule that deals with
 - **Explanation voice** (the assistant's own speech, English and Indian languages): system text-to-speech or a licensed voice, clearly distinct from the scholar's chanting. Keep it plain, not imitating a priest's chant style.
 - **Voice-only mode** hides the avatar and the transcript is optional; the screen can stay locked, subject to the audio background mode justification (doc 04 4.10).
 
+## 7.15 Decision: illustrated avatar, tilaka per sampradaya (Prab, 2026-12-16)
+
+**Chosen direction**: an illustrated vadhyar whose tilaka follows the user's sampradaya (Option C). This is Prab's decision and replaces my recommendation of voice-only by default. It stands **with the following conditions**, which are the safeguards from 7.10 turned into release requirements [D]:
+
+1. **Scholar-approved artwork before release.** No illustrated avatar ships for a sampradaya until a scholar from that tradition has signed off the marks (shapes, colours, names), the attire and the whole character in every state. Gemini's images are not used; the art is commissioned original work with a written licence and the marks specified by the scholar (7.10, IP row).
+2. **Tradition by tradition.** The avatar is released first for the first tradition only (doc 06 decision 1). A user in a tradition without approved art gets the voice-only or neutral mode, not a guess.
+3. **Marks follow the user's own choices.** Sampradaya and sub-tradition come from the profile as the user set them, never inferred. The user can choose "no marks" (a neutral version of the same character).
+4. **Voice-only opt-out**, always available, in onboarding and Settings, and also per ritual ("hide the avatar for this session"). Voice-only mode (7.12) must be a complete experience.
+5. **Labelled as AI**, with no title such as Acharya, Swami or Sri, and never a deity, an acharya or a real person's likeness (7.10).
+6. **No mouth animation on mantras**; recorded audio is credited to the scholar (7.5).
+7. **Avatar stays inside the app.** No avatar or marks on widgets, lock-screen notifications, share cards or App Store screenshots unless the user opts in (privacy risk in 7.10; screenshots use approved art and real content only, 7.11).
+8. **Review gate for changes.** Any new state, mark variant or outfit goes through the same scholar sign-off and the content change log (doc 03 3.7).
+9. **Respect incident path**: a "report a problem with the avatar" control, and the ability to withdraw an artwork variant remotely (art is data, like content).
+
+What this changes in the plan: art commissioning and scholar review become a **Phase 4 prerequisite** for the avatar (doc 06), but do **not** block the Ask mode, which can ship with the voice or neutral avatar first. Cost and schedule of art are added to risk R15.
+
 ## 7.13 Open questions for Prab (to be answered on cards)
 
-1. **Avatar mode default**: A, B or C above.
+1. **Avatar mode default**: ~~A, B or C above~~ **answered: C, illustrated with tilaka per sampradaya (7.15).**
 2. **First tradition for the avatar and phrases**: SriVaishnava only, or all three shown by Gemini?
 3. **Sub-sect treatment**: ask Vadakalai or Thenkalai at onboarding, or leave it as an optional later setting?
 4. **Community words**: hide "Iyer" and "Iyengar" and use sampradaya names, as recommended?

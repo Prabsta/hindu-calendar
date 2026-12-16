@@ -37,7 +37,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 | R12 | Licensing of texts and audio | Medium | Medium | Rights register, public-domain or commissioned content only |
 | R13 | Single-person bottleneck (no scholars or engineers to review) | Medium | High | Decide staffing early (decision 5) |
 | R14 | Everything tagged [U] in these docs is wrong | Medium | Varies | A scholar reads docs 01 to 03 first and corrects them before build |
-| R15 | An avatar with sacred marks is judged disrespectful or wrong, or discloses belief in a widget | Medium | Medium to high | Doc 07 section 7.10: default to voice or abstract avatar, scholar-approved artwork, avatar in app only |
+| R15 | An illustrated avatar with sacred marks is judged disrespectful or wrong, discloses belief in a widget, or art and scholar review delay the avatar | Medium | Medium to high | Doc 07 section 7.15 conditions: scholar-approved art per tradition, app-only avatar, voice-only opt-out, tradition-by-tradition release, fallback to the neutral avatar |
 
 ## 6.3 Decisions for Prab
 
@@ -60,7 +60,7 @@ Recommended answers are in **bold** where I have one.
 15. **Open or closed repo for content**: scholars may want credit and a say over reuse; the licence choice (open data, closed, attribution) affects partnerships and the Swiss AGPL question already raised in PR #5.
 16. **Kids and families**: confirm that v1 is adult-only with parent-entered child records, no child accounts.
 17. **Whether to include horoscope or muhurta advice** in v1 given the App Store 4.3(b) risk (PR #5 decision 12). **Leave out of v1**.
-18. **Avatar default** (doc 07 section 7.10): voice and text only, an abstract lamp-style character, or a commissioned illustrated vadhyar with sampradaya marks. **Voice and text by default, illustrated avatar as an opt-in after scholar-approved artwork exists**.
+18. **Avatar default** (doc 07 sections 7.10 and 7.15): **decided by Prab on 2026-12-16: illustrated vadhyar, tilaka per sampradaya**, with scholar-approved artwork per tradition, the respect safeguards in 7.15, and a voice-only opt-out. (My earlier recommendation was voice or abstract by default; Prab chose the illustrated option.)
 19. **Community words in onboarding**: use sampradaya names only (Smartha, SriVaishnava, Madhwa) and not Iyer or Iyengar. **Sampradaya names only**.
 20. **First tradition scope for the personalisation layer**: one tradition (recommended) or the three in the Gemini material.
 
