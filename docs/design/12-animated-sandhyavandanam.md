@@ -129,7 +129,7 @@ My recommendation [D]: **F for hands and water**, delivered as **A in SwiftUI** 
 
 ## 12.10 Decisions for Prab
 
-1. **Animation approach for the pilot:** hybrid F (film one scholar as reference, illustrate poses), shown as illustrated key poses in SwiftUI. **Recommended.** Alternatives: live-action video only, or Rive from day one.
+1. **Animation approach: decided by Prab on 2026-12-16: a Rive character from day one** (my recommendation was hybrid F with SwiftUI key poses first). Consequences: hire or contract a Rive animator for the body rig and a hand-pose library before the pilot; keep a scholar-reviewed still for every pose so review does not depend on motion; keep Reduce Motion fallback to stills (Rive has no built-in marker like Lottie's, so this is our own code, unverified); filming a scholar as reference is still advised for the hands; the 1-step achamana prototype (item 6) now tests the rig, not Rive against Lottie.
 2. **Pilot scope:** morning sandhya only, SriVaishnava, with mudras and nyasa deferred. **Recommended.**
 3. **Eligibility and the Gayatri:** ask "initiated and instructed" as a user-set fact, with a Pauranika alternative, and a note that a teacher remains the authority. Needs Prab's and the scholar's agreement.
 4. **Gayatri audio:** play only in full form for users who say they are initiated. **Recommended** unless the scholar disagrees.
