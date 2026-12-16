@@ -17,6 +17,7 @@ The app is built like MyFitnessPal: the **calendar is the home screen**, and eve
 | [05-app-store-and-privacy.md](05-app-store-and-privacy.md) | Apple rules for an AI assistant, religious content, sensitive data, minors | (5) |
 | [06-roadmap-risks-decisions.md](06-roadmap-risks-decisions.md) | Phases, risks, and the decision list for Prab | (6) |
 | [07-avatar-and-personalization.md](07-avatar-and-personalization.md) | The Vadhyar's face, voice and personalisation (sampradaya, Veda, language, experience level); critique of the Gemini suggestions | Added 2026-12-16 |
+| [08-vagdhenu-evaluation.md](08-vagdhenu-evaluation.md) | Can Vāgdhenu and Vāgbodhinī serve the Vadhyar's recitation, scripts and languages, Vedic accents, licences, competitors, scholar checklist | Added 2026-12-16 |
 
 It builds on what is already in the repository: `docs/ios-monthly-panchang-capabilities.md` (what the month screen shows), `docs/panchangam-source-register.md` (who publishes panchangams), `docs/ephemeris-feasibility-spike.md` and `docs/jpl-backup-engine.md` (the calculation engines), and the open pull request #5 (`docs/ios-app-architecture.md` and `docs/app-store-compliance-checklist.md`). This design reuses that architecture's **day record** (the JSON for one day at one place) as its input.
 
