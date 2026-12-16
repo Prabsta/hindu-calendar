@@ -9,7 +9,7 @@ Tags: [V] verified, [U] unverified from memory, [D] design proposal, **[G]** a c
 
 Everything below treats Gemini's tradition claims as **suggestions to test**, not facts. Section 7.9 lists what a scholar must confirm.
 
-A later, text-free Gemini comparison infographic ("Vadhyar AI: Iyer vs Iyengar vs Madhwa") was added the same day and is covered in section 7.14. Its claims are also unverified.
+A third Gemini text (tilak and attire by sampradaya, and Veda and shakha splits) was added later the same day and is covered in section 7.19; the image mentioned with it did not reach me, so I used the text only. A later, text-free Gemini comparison infographic ("Vadhyar AI: Iyer vs Iyengar vs Madhwa") was added the same day and is covered in section 7.14. Its claims are also unverified.
 
 ## 7.2 What I adopt from the material (it is good)
 
@@ -286,3 +286,66 @@ None of the earlier sections change, but this input sharpens three of them: vari
 3. **Guru-dependent practices** get a content type "refer to guru" (shown, not instructed) so the Vadhyar's humility behaviour has something to point at (7.5).
 4. **Divya Prabandham** is a distinct content corpus (Tamil verse with recited audio) with its own licence and script questions; plan it as a separate content pack, not part of the first ritual set unless Prab's first tradition is SriVaishnava and scholars prioritise it.
 5. **Panchangam method and authority** stay separate profile settings (7.4 row 4).
+
+## 7.19 Third Gemini input: tilak, attire, Veda and shakha, and other apps (added 2026-12-16)
+
+Prab pasted a longer Gemini answer, framed as an "accurate breakdown". It is **[G], unverified**, like the other Gemini inputs. Its cited sources are general web pages (an encyclopaedia entry, a symbols site, a Scribd upload), none a tradition's own authority, so they do not raise its standing [V that these are what it lists; I did not open them]. A separate thread is evaluating the Vagdhenu chanting tool, so **this document does not assess Vagdhenu or the other apps named in it**.
+
+### What it claims
+
+| Topic | Claim |
+|---|---|
+| Smarta (Iyer) | Advaita; **tripundra**, three horizontal ash lines, often with a red kumkum or chandan dot; white unstitched veshti in **panchakacham** style, white angavastram, bare chest |
+| Sri Vaishnava (Iyengar) | Vishishtadvaita; **urdhva pundra (thiruman)**, two vertical white clay lines with a central red or yellow line called **srichurnam**; **Vadakalai a U-shape, Thenkalai a Y-shape extending onto the bridge of the nose**; white veshti and angavastram; "householder priests (archakas) wear white, ascetics (jeeyars) wear saffron" |
+| Madhva (Dvaita) | **Gopi chandana**, two vertical pale-yellow or white lines with a thin vertical black charcoal line (**angara**) and a **red or black dot (akshate)**; white or natural silk dhoti in panchakacham and angavastram; **saffron strictly reserved for ordained monks (swamis) of the Ashta Mathas** |
+| Rigveda | Shakala shakha, Ashvalayana grihya sutra; among certain Iyer, Iyengar and **especially Madhva** families ("many Madhvas follow the Rigveda") |
+| Krishna Yajurveda | Mainly Taittiriya shakha, Apastamba or Bodhayana sutras; "the most widespread branch across Iyer, Iyengar and Madhva families" |
+| Shukla Yajurveda | Kanva or Madhyandina shakhas, Katyayana sutra; "smaller pockets" |
+| Samaveda | Kauthuma or Jaiminiya shakhas, Drahyayana or Gobhila sutras; certain Iyer and Iyengar lineages |
+| Role of Veda and shakha | Shakha "dictates the exact pronunciation, pitch (svara) and the manual (sutra)" |
+
+### Assessment (all [U])
+
+- **Consistent with my own understanding, still unverified**: that the central line in the SriVaishnava mark is **srichurnam** (this supports my doubt about "Sricharanam" in the first infographic, 7.9 item 2); that Smarta use ash lines and SriVaishnava and Madhva use clay marks; that Veda, shakha and sutra are distinct, with shakha tied to recitation and sutra to procedure (this supports the three-field split in 7.3).
+- **Useful new detail**: it gives the Thenkalai shape as extending onto the nose bridge (earlier material said only "U versus Y"), and puts a household-versus-ascetic attire distinction on the table. A scholar must confirm both.
+- **Terms to check**: it calls householder priests "archakas", but an archaka is, as I understand it, a temple priest [U]; "unstitched veshti" and "panchakacham" style may vary by sampradaya and region; "akshate" may be the Kannada form of akshata (rice), while the dot may be turmeric or kumkum, which is what I suspected earlier [U].
+- **Incomplete**: it lists Apastamba, Bodhayana, Katyayana, Gobhila and Drahyayana but not, for example, Hiranyakeshi or Vaikhanasa, and claims about which communities follow which Veda are broad generalisations. These must not be turned into defaults or inferences in the app; the user's own entries decide.
+- **No women or children**: attire guidance covers a male priest only. If the avatar is male-only, say so as a design choice rather than as tradition.
+
+### Conflicts with earlier material
+
+| Item | Earlier Gemini material | This text | Consequence |
+|---|---|---|---|
+| Central line in SriVaishnava mark | "Sricharanam" (first infographic and pasted text) | **Srichurnam** | Use srichurnam in the checklist; scholar confirms spelling and colour |
+| SriVaishnava mark colours and look | First infographic: central red streak; comparison infographic: a red line only | Two white lines with a central red **or yellow** line | Artwork spec must come from a scholar, not from any Gemini source (7.15 item 1) |
+| Madhva marks | Two white lines, central black streak, round "akshata" dot (first); a single black line (comparison) | Two **pale-yellow or white** lines, a thin black charcoal line, a **red or black** dot | Four different descriptions of one mark across three inputs; scholar to settle |
+| Saffron | Madhwa picture drawn in saffron (first infographic) | Saffron **reserved for ordained monks** of the Ashta Mathas (Madhva) and for jeeyars (SriVaishnava) | The first infographic's saffron Madhwa avatar would be wrong if this is right: the avatar must **not** wear saffron by default [D] |
+| Attire for SriVaishnava | Gold-bordered angavastram (first) | White veshti and angavastram (no mention of a border) | Border colour and style to a scholar |
+| Smartha and sutras | Sutras attached to the Smartha column (comparison) | Sutras tied to the Veda and shakha, not to the sampradaya | Agrees with the three-field split (7.3) |
+| Madhva Veda | Not stated | "Especially Rigveda" | Test it, and use it only as a scholar-reviewed hint, never as a default |
+| Region and communities | Community labels as column headings | Same | Covered by the decision in 7.17 |
+
+### Added to the scholar checklist (continues 7.9 and 7.14)
+
+| # | Claim [G] | What to confirm |
+|---|---|---|
+| 31 | SriVaishnava central line is srichurnam, red or yellow | Name, spelling, colour, and when each colour is used |
+| 32 | Thenkalai Y-shape extends onto the bridge of the nose, Vadakalai is U-shaped | The exact shapes and how to draw each without offence (the single most sensitive artwork question) |
+| 33 | Madhva mark: pale-yellow or white gopichandana lines, thin black angara line, red or black dot "akshate" | Colours, the dot's substance and colour, and whether the central line and the dot are what the sources say |
+| 34 | Smarta tripundra with optional red kumkum or chandan dot | Dot colour and when worn; regional variation (for example some Smarta wear no dot) |
+| 35 | Panchakacham veshti and angavastram for all three, bare chest | Whether the drape and the bare chest are right for each, and whether a bare-chested avatar is appropriate in an app (it may not be) |
+| 36 | Saffron only for ascetics (jeeyars, Ashta Mathas swamis) | Confirm, and whether another colour (for example a silk border or off-white) signals a householder; the avatar's default attire |
+| 37 | "Householder priests (archakas)" | Correct term for a householder family priest versus a temple priest |
+| 38 | Madhvas "especially" follow the Rigveda; Krishna Yajurveda (Taittiriya) most widespread among all three | Population claims are not needed; confirm only the Veda and shakha options the onboarding should offer for each sampradaya |
+| 39 | Rigveda: Shakala shakha, Ashvalayana grihya sutra | Confirm, and whether other Rigveda sutras (for example Shankhayana) and shakhas (for example Bashkala) must be offered |
+| 40 | Shukla Yajurveda: Kanva or Madhyandina, Katyayana sutra | Confirm |
+| 41 | Samaveda: Kauthuma or Jaiminiya shakhas, Drahyayana or Gobhila sutras | Confirm the shakha and sutra pairings, and whether Ranayaniya must be offered |
+| 42 | Shakha dictates exact pronunciation and pitch (svara) | That pronunciation follows the shakha and the recitation lineage, and what that means for choosing a recording set (7.12) |
+
+### Design implications
+
+1. **Avatar art specification** (7.15): the specification for each tradition's marks and attire comes from the approving scholar, in writing, with sketches, and may differ from every Gemini description. The three conflicting Gemini descriptions of the Madhva mark show why. Until then, no Gemini attire or mark is a spec.
+2. **Default attire is non-saffron** if item 36 is confirmed; a householder-priest look is white or off-white. The avatar must not signal renunciation.
+3. **Onboarding options for Veda, shakha and sutra** (7.4) should be offered as a scholar-reviewed pick list with "not sure" (and a free-text "other"), not generated from this text.
+4. **Interaction with the voice decision** (7.16): the text praises a text-to-speech chanting tool and a pronunciation scorer. Those are being evaluated in another thread. Decision 7.16 (scholar-recorded mantras only) stands until Prab decides otherwise after that evaluation; if it changes, 7.12 and 7.16 are revised together.
+5. **Other apps named** (a sankalpam generator, scripture chat apps): useful as competitors to study, not as sources. Their claims about training and accuracy are unverified here.
