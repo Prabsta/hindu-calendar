@@ -97,6 +97,52 @@ By Veda, the state of the art for this tool is the same answer three times, all 
 
 Vedic accent recognition does exist as academic work (for example a paper titled "Vedic Swara Recognition System: A Move towards Vedic Chanting" on ResearchGate) but I only saw its title and a snippet, not the method or accuracy [U]. If Prab wants automated feedback on svara later, this is the research area to commission, not Vāgdhenu.
 
+## 5b. If we used it anyway: how it would differ from a human vadhyar
+
+Prab's question. This section separates what I **verified** (code, model card, tech report, my runs) from what I **infer** (reasoning about the tradition, tagged [U]) and from what only a scholar can settle. Terms: *svara* is the pitch accent; *pada*, *krama* and *ghana* are the memorisation styles in which Vedic text is recited (word by word, in linked pairs, in elaborate interwoven patterns) [U].
+
+### What is verified about how it speaks
+
+| Fact | Source |
+|---|---|
+| One reciter's voice, one fixed pace (speed 0.90 locked), a fixed pause between quarter-verses (0.55 s), about 5 hours of classical chant training | tech report, model card [V] |
+| Pitch and rhythm are copied from a reference clip of the right metre, not designed; a verse is "text-driven" in prosody | tech report §14 [V] |
+| Long vowels, conjuncts and retroflex letters: author reports all conjuncts correct (expert listener, not independent) | README, report [V, author's claim] |
+| Visarga (the final "h" breath): after a short vowel the code adds an echo ("aha", "ihi", "uhu"); after a long vowel it is left bare and "can garble to haha on rare verses" | `prep_text`, report [V] |
+| Anusvara (the nasal dot) is rewritten to the nasal of the next consonant (ङ, ञ, ण, न, म) | `_anusvara_m`, report [V] |
+| Sandhi (sound joining) is applied inside the tool to visarga by default; input must already be joined text (samhita) | report [V] |
+| Accent marks in the input pass through unchanged and are not used | my run on RV 1.1.1 [V] |
+| The authors exclude Vedic texts | model card, Vāgbodhinī page [V] |
+
+### Differences I would expect, and what each could do to a user [U unless shown]
+
+1. **Missing svara (the biggest one).** In Vedic recitation the pitch pattern is part of the correctness of the mantra [U, tradition; to be confirmed by a scholar]. The tool would produce a pleasant chant melody that follows the verse's *metre*, not the *accents*. For a Krishna Yajurveda (Taittiriya), Rigveda or Samaveda mantra, a vadhyar would hear this as wrong pitch on most syllables, and for Samaveda as not the sāman melody at all [U]. Verified part: the tool has no pitch control and copies a reference clip [V]. Inferred part: what the accent errors mean in practice.
+2. **Recitation style.** Vedic recitation has fixed patterns of repetition and pause (pada, krama, ghana), which the tool has no concept of [V: no mention in code or report; U: how these apply to a given sankalpam or homam mantra]. A householder's ritual mostly uses the straight (samhita) recitation, but the pauses and breaks fall by Vedic rules, not by verse metre [U]. The tool places pauses at quarter-verse boundaries of a classical metre [V].
+3. **Vowel length and conjuncts.** The tool is strong here, by the authors' account [V]. Where it could still diverge: Vedic text has extra rules, such as a special treatment of certain consonants and of nasalised sounds and an accent-dependent lengthening of some vowels [U]. Whether a scholar finds these acceptable is a listening question.
+4. **Visarga and anusvara.** The echo after short vowels ("aha") is a *classical chant convention chosen by the author* [V: described in the report as a choice]. Many Vedic traditions pronounce final visarga differently, and anusvara rules vary by shakha [U]. A home ritual learner could pick up the echo as if it were the rule.
+5. **Sandhi.** Applied by the tool to visarga (rules built for classical verse) [V]. Vedic samhita has its own sandhi exceptions, such as the pada text that keeps words separate [U]. If the stored text is already the correct Vedic samhita, the tool's extra rewriting could change it [D, risk to test].
+6. **Regional and family style.** One voice, one pronunciation [V]. A Tamil Taittiriya Smarta family, a SriVaishnava household and a Madhva household may each have a different local way of saying the same mantra and a different teacher's tradition [U]. The tool cannot represent any of them, and a user would hear a style that is nobody's.
+7. **Voice and pacing for repeat-after-me.** The pace is fixed and chant-like [V]. A real vadhyar slows down, repeats a phrase on request and says it in short pieces that a beginner can echo [U]. The tool can render one quarter-verse at a time (Vāgbodhinī does so [V]) but not at a speed the learner chooses, other than re-rendering [D].
+
+### Risks to the user and the family [U, to be judged by a scholar]
+
+- **Wrong habits.** A learner who repeats the tool every day may fix wrong pitch, an added visarga echo and wrong pauses, and a human vadhyar later has to undo it. Unlearning is harder than learning [U, general teaching experience; not tested here].
+- **Ritual considered defective or disrespectful.** Some priests and elders hold that a mantra said with the wrong accent is not effective or is harmful, and that mantras come only through a teacher by ear [U]. Whether and how strongly the family's priest holds that is a scholar-and-family matter. The risk is greatest for Vedic mantras in a shraddha, a wedding or an upanayanam, where a priest hears the user.
+- **Misleading authority.** An AI voice that sounds like a vadhyar may be believed. Doc 07 already requires an "AI" label and no AI mantra voice; this risk is why.
+- **Where it matters less.** A classical stotra or a Tamil or Sanskrit hymn that the family would sing as a song is far less sensitive than a Vedic mantra [U].
+
+### What a scholar must judge, and a listening test that would settle it
+
+Judgements only a scholar can make: whether lack of svara makes each mantra class unacceptable for home use; whether the visarga echo, pause placement and vowel length are acceptable for the target sampradaya; whether a learner should ever practise with a synthetic voice; and where the line is between a study aid and a ritual voice.
+
+A fair test needs a GPU machine with huggingface.co reachable, which this container lacked:
+
+1. 20 short items: 8 Vedic mantras (including 2 each from Rigveda, Krishna Yajurveda Taittiriya and Samaveda, plus one sankalpam line), 8 classical stotras, 4 Tamil Prabandham or Sanskrit verses the family sings.
+2. Render each with Vāgdhenu (with and without the accent marks in the input), and have a scholar of the target tradition record the same items.
+3. Blind listening by 2 or more scholars per tradition, rating each item: accent, pronunciation, pauses, acceptable for practice (yes/no), acceptable for a ritual (yes/no), and the exact syllables that are wrong.
+4. Run Su-śrotā on the scholar recordings to see how often the ASR flags correct Vedic recitation, which shows how it would score a good learner [D].
+5. Pre-agree the pass mark: for example zero "acceptable for ritual" for Vedic items would confirm the verdict above.
+
 ## 6. Where it could help, ranked
 
 1. **Metre check on classical verse text** (`chandas_labeler.py`, `tts_meter.py`): offline, free, catches a wrong or missing syllable in a stored stotra. I ran the labeler on the Gita 4.7 verse and on Vasudevasutam and got the expected 32-syllable scans [V]; I did not verify the detected metre names [U]. Use only for classical verse, with a scholar spot-check.
