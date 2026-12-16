@@ -35,9 +35,12 @@ Drik times read in the Claude desktop browser from the Drik day page for Cumming
 1. **JPL DE421** (NASA/JPL numerical ephemeris, valid 1900 to 2053), through Skyfield (light time, aberration, precession, nutation), on 3 dates (16 Dec 2026, 21 Jun 2026, 14 Mar 2027). The same Lahiri offset was fed to both so this tests positions and boundary finding. Result: worst difference on any limb end time was 0.4 s.
 2. **PyEphem** (independent, lower precision series): within 40 s on limb ends.
 3. **Sunrise/sunset**: within 4 to 7 s of Skyfield using the same -0.8333° horizon. PyEphem differs by about 80 s probably because it also applies a horizon dip for the 371 m elevation (not confirmed). Whether to apply elevation is a product decision (Drik shows 07:36, which matches either way after rounding).
-4. **Drik Panchang** page for the same city and day, table above.
+4. **Rashtriya Panchang (IMD Positional Astronomy Centre, Kolkata)**, the official Indian government almanac, Lahiri ayanamsha. Its portal currently lists English editions 2022-23 to 2026-27 (so the 2026-27 edition exists) and a daily Nirayana longitude table for Sun and Moon with data from 20/12/2025 to 31/12/2026 (`packolkata.imd.gov.in/download/nirlon/nlongitude.htm`). I read the Sun and Moon tables for December 2026 (31 days; excerpt in `prototype/data/imd_nirayana_2026-12.csv`) and ran `prototype/compare_imd.py`. The tables do not state their time of day; the best fit is 0h Terrestrial Time (about 1 minute before 0h UT, since delta T is about 69 s). Result at 0h TT: Sun longitude within 0.02 arcseconds on every day, Moon within 0.28 arcseconds (about half a second of clock time). Tithi, nakshatra and yoga computed from the IMD longitudes match ours on all 31 days (0 mismatches). At 0h UT the Moon error is up to 44 arcseconds, and at 0h IST it is far off, which is how I identified the time convention.
+5. **Drik Panchang** page for the same city and day, table above.
 
-Not yet tested: other ayanamsha variants, dates far from 2026, Drik comparison on more than one day, the month-level data (masa, adhika masa, festivals), and a Drik comparison of Vedic clock output.
+Limits of the IMD check: it validates positions and the Lahiri ayanamsha value, which is what tithi, nakshatra and yoga are derived from. I did **not** compare the printed tithi/nakshatra/yoga end times in the Rashtriya Panchang book itself, because those are in a downloadable zip (`EnglishRP2627.zip`) that I did not download without your say-so. The IMD sunrise/sunset tables are also not compared.
+
+Not yet tested: the Rashtriya Panchang printed end-time tables, other ayanamsha variants, dates far from 2026, Drik comparison on more than one day, the month-level data (masa, adhika masa, festivals), and a Drik comparison of Vedic clock output.
 
 ## Risks and edge cases
 
@@ -118,4 +121,5 @@ Suggested path: build the service first (it also feeds the other apps and MCP), 
 python3 -m venv .venv && .venv/bin/pip install pyswisseph3 skyfield de421 ephem
 .venv/bin/python prototype/panchang.py 2026-12-16        # add --json for the service payload
 .venv/bin/python prototype/validate.py                   # cross-check against DE421 and PyEphem
+(cd prototype && ../.venv/bin/python compare_imd.py)     # compare with IMD Rashtriya Panchang Dec 2026
 ```
