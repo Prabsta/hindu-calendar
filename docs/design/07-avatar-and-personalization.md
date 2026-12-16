@@ -162,7 +162,7 @@ These are product and ethics risks; I did not find an Apple rule that deals with
 **Chosen direction**: an illustrated vadhyar whose tilaka follows the user's sampradaya (Option C). This is Prab's decision and replaces my recommendation of voice-only by default. It stands **with the following conditions**, which are the safeguards from 7.10 turned into release requirements [D]:
 
 1. **Scholar-approved artwork before release.** No illustrated avatar ships for a sampradaya until a scholar from that tradition has signed off the marks (shapes, colours, names), the attire and the whole character in every state. Gemini's images are not used; the art is commissioned original work with a written licence and the marks specified by the scholar (7.10, IP row).
-2. **Tradition by tradition.** The avatar is released first for the first tradition only (doc 06 decision 1). A user in a tradition without approved art gets the voice-only or neutral mode, not a guess.
+2. **Tradition by tradition.** The avatar is released first for SriVaishnava (decided order: SriVaishnava first, then Tamil Smartha, doc 06 decision 1), then Tamil Smartha once its art is approved. A user in a tradition without approved art gets the voice-only or neutral mode, not a guess.
 3. **Marks follow the user's own choices.** Sampradaya and sub-tradition come from the profile as the user set them, never inferred. The user can choose "no marks" (a neutral version of the same character).
 4. **Voice-only opt-out**, always available, in onboarding and Settings, and also per ritual ("hide the avatar for this session"). Voice-only mode (7.12) must be a complete experience.
 5. **Labelled as AI**, with no title such as Acharya, Swami or Sri, and never a deity, an acharya or a real person's likeness (7.10).
@@ -176,7 +176,7 @@ What this changes in the plan: art commissioning and scholar review become a **P
 ## 7.13 Open questions for Prab (to be answered on cards)
 
 1. **Avatar mode default**: ~~A, B or C above~~ **answered: C, illustrated with tilaka per sampradaya (7.15).**
-2. **First tradition for the avatar and phrases**: SriVaishnava only, or all three shown by Gemini?
+2. **First tradition for the avatar and phrases**: ~~SriVaishnava only, or all three~~ **answered: SriVaishnava first, then Tamil Smartha (doc 06 decision 1).**
 3. **Sub-sect treatment**: ask Vadakalai or Thenkalai at onboarding, or leave it as an optional later setting?
 4. **Community words**: hide "Iyer" and "Iyengar" and use sampradaya names, as recommended?
 5. **Who provides the artwork and the audio**: a commissioned illustrator with scholar review, and which scholars record?

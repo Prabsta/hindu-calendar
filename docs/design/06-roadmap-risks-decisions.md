@@ -11,10 +11,10 @@ It fits around the phases in `docs/ios-app-architecture.md` section 7 (engine se
 | **0. Decide and recruit** | Fix the first tradition and find the first scholar | Decisions below; a scholar who will author and review 2 to 3 rituals; legal entity question settled | No | Scholar agrees the schema (doc 03) works on one ritual |
 | **1. Calendar core (architecture phases 1 to 3)** | A useful panchang app | Service, day record, month grid, Vedic clock, widgets, notifications, subscription | No | The engine's rule data is validated for the first tradition |
 | **2. Observance resolver and profile** | "What should I do today" | Resolver, rule packs for nitya, vratas, Amavasya, festivals; profile and ancestors with tithi conversion; daily log and rhythm view | No | Resolver agrees with a published almanac for a year in 3 cities for the first tradition |
-| **3. Ritual library and guided mode (deterministic)** | Walk through a ritual | Ritual schema, content pipeline, 5 to 10 reviewed rituals, mantra cards with audio, sankalpam renderer, voice commands, offline | **No AI yet** | Scholars approve rendering of the sankalpam for real profiles |
+| **3. Ritual library and guided mode (deterministic), SriVaishnava wave 1** | Walk through a ritual | Ritual schema, content pipeline, 5 to 10 reviewed rituals, mantra cards with audio, sankalpam renderer, voice commands, offline | **No AI yet** | Scholars approve rendering of the sankalpam for real profiles |
 | **4. AI Vadhyar v1 (Ask and explain)** | Questions with citations and a presence | Experience-level pacing, recitation audio sets and (voice or abstract) avatar from doc 07; server orchestrator, retrieval, tools, consent screen, report control, evaluation harness | Yes | Gold-set gates (doc 04 4.9) pass for each covered ritual |
 | **5. Personalised Plan and ancestors depth** | "Prepare me for my father's Shraddha" | Plan mode, checklist, Mahalaya, family overrides, household export | Yes | Scholar sign-off on the plan outputs |
-| **6. More traditions, languages, life events** | Reach | Smartha, other sutras, Tamil and Hindi, life-event muhurta planner, family sharing, optional human-scholar escalation | Yes | Each new tradition has its own scholar set and eval |
+| **6. Second tradition and reach** | Tamil Smartha wave 2 (decided sequence), then more | Tamil Smartha rule packs, rituals, audio, avatar art and eval set; then other sutras, other sutras, Tamil and Hindi, life-event muhurta planner, family sharing, optional human-scholar escalation | Yes | Each new tradition has its own scholar set and eval |
 | **7. Service for your other apps** | MCP and API | Expose calendar and observance tools via MCP and API (architecture phase 4); a Vadhyar API is a separate decision because of liability and cost | Maybe | Separate billing, and the rules in `docs/ios-app-architecture.md` section 5 |
 
 Why AI comes after guided mode [D]: guided mode is the value that does not depend on a model being correct, and it produces the structured, reviewed content the AI needs to be grounded. If you build the AI first, it has nothing safe to ground on. Phase 4 can be pulled earlier only if a scholar-reviewed corpus exists.
@@ -23,7 +23,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| R1 | Scholar content takes much longer and costs more than engineering | High | High | Pilot 2 to 3 rituals first; pay scholars; size the library from the pilot (doc 03 3.9) |
+| R1 | Scholar content takes much longer and costs more than engineering, now for two traditions in sequence | High | High | Pilot 2 to 3 rituals in SriVaishnava first; pay scholars; size the library from the pilot (doc 03 3.9); start Tamil Smartha only after the SriVaishnava pipeline works; reuse shared content (nitya, Amavasya tarpanam steps) with variants rather than rewriting |
 | R2 | A wrong mantra or procedure reaches users | Medium | Very high (trust and religious harm) | Store-only mantras, hashes, validator, two-reviewer rule, "report a problem", fast withdrawal |
 | R3 | Sources disagree and users feel the app took sides | High | Medium | Show both, label authority, user-selectable tradition, family override |
 | R4 | Apple review: third-party AI consent, religion content, 1.2 for AI chat, developer entity | Medium | High (delay) | Section 5.7 checklist; submit under a company |
@@ -43,7 +43,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 
 Recommended answers are in **bold** where I have one.
 
-1. **First tradition and sampradaya** for content: SriVaishnava Vadakalai, SriVaishnava Thenkalai, or another? This sets the first 10 rituals and rule packs. (This is Prab's own practice, presumably; **start with your own family's tradition so you can judge it**.)
+1. **First tradition and sampradaya**: **decided by Prab on 2026-12-16: both, in sequence. SriVaishnava first (the stated focus), then Tamil Smartha.** SriVaishnava Vadakalai and Thenkalai are sub-traditions inside the first wave; whether both are in wave 1 or Thenkalai follows is still open, to settle with the first scholar. This sets the first rule packs and rituals. **Effect: scholar review roughly doubles** over a single tradition (a second scholar or a scholar qualified in both, a second set of variants, audio, artwork and eval sets), and the second wave must not slow the first.
 2. **Who are the scholars?** Do you have, or can you recruit, 1 to 2 qualified people to author and review, paid or volunteer? Without this, phases 3 and 4 do not start. **Recruit one for the pilot before any build**.
 3. **Authority when sources disagree**: a named mutt or almanac (for example the Ahobila Mutt calculator for Ekadashi, `docs/ios-app-architecture.md` section 6.2) or Drik Panchang, with the user able to switch? **Named mutt authority for your sampradaya, switchable**.
 4. **Naming**: "AI Vadhyar", "Vadhyar assistant", or something else? **Include "AI" in the visible label** and avoid implying a human or a divine authority.
@@ -62,7 +62,7 @@ Recommended answers are in **bold** where I have one.
 17. **Whether to include horoscope or muhurta advice** in v1 given the App Store 4.3(b) risk (PR #5 decision 12). **Leave out of v1**.
 18. **Avatar default** (doc 07 sections 7.10 and 7.15): **decided by Prab on 2026-12-16: illustrated vadhyar, tilaka per sampradaya**, with scholar-approved artwork per tradition, the respect safeguards in 7.15, and a voice-only opt-out. (My earlier recommendation was voice or abstract by default; Prab chose the illustrated option.)
 19. **Community words in onboarding**: use sampradaya names only (Smartha, SriVaishnava, Madhwa) and not Iyer or Iyengar. **Sampradaya names only**.
-20. **First tradition scope for the personalisation layer**: one tradition (recommended) or the three in the Gemini material.
+20. **First tradition scope for the personalisation layer**: follows decision 1: SriVaishnava first, then Tamil Smartha. Madhwa and regional Smartha traditions from the Gemini material are later waves.
 
 ## 6.4 What I recommend doing next, in order
 
