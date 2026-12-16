@@ -124,7 +124,7 @@ def compute(date, place, backend, hindu_rising=False):
     def entry(label, a, b):
         return dict(name=label, start=fmt(a), end=fmt(b), start_jd=a, end_jd=b,
                     ends_vedic=None if b >= next_rise else vedic_clock(b, rise, sset, next_rise),
-                    ends_after_next_sunrise=b >= next_rise)
+                    ends_after_next_sunrise=bool(b >= next_rise))
 
     s, m = backend.sidereal_sun_moon(rise)
     tn = int(((m - s) % 360.0) // 12) + 1
