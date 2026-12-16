@@ -173,6 +173,20 @@ These are product and ethics risks; I did not find an Apple rule that deals with
 
 What this changes in the plan: art commissioning and scholar review become a **Phase 4 prerequisite** for the avatar (doc 06), but do **not** block the Ask mode, which can ship with the voice or neutral avatar first. Cost and schedule of art are added to risk R15.
 
+## 7.16 Decision: scholar-recorded mantras only (Prab, 2026-12-16)
+
+**Chosen**: every mantra the user hears is a **scholar recording**. The AI voice (system or licensed speech) speaks **only guidance and explanations**, never a mantra, verse, sankalpam or liturgical phrase. Consequences [D]:
+
+1. **No text-to-speech for any liturgical text**, in any language, including sankalpam fill-ins. The personalised sankalpam is therefore **recorded in parts** (fixed segments) with variable slots (gotra, pravara, tithi, place) that need either recorded segments per value or a **text-only display with the recorded fixed parts** for slots without audio. Which of the two is acceptable is a scholar and Prab question (new question below). Until a slot has a recording, the app shows the text and says so; it never synthesises the missing audio.
+2. **Audio is the critical path for content**: no recording, no audio for that mantra. The content pipeline (doc 03 3.4) gets an audio-coverage report per ritual; a ritual is "audio complete" or not, and the avatar's reciting state (7.5) applies only to recorded audio.
+3. **Recording programme**: named scholars, per Veda, shakha and recitation tradition, with licence and tempo variants (normal and slow takes, 7.12). Recording volume for two traditions (decision 1) is a major cost and schedule item, added to risk R1.
+4. **The AI voice is visibly different** from the chant (a plain spoken voice, no chant-like style) so users never confuse the two. It must not read out a mantra card even on request; it says "play the recording" and offers it.
+5. **Guidance voice**: system text-to-speech or a licensed voice for English and Indian languages is allowed for explanations only (check language availability, 7.12). Where the guidance voice would need to say a Sanskrit term (a step name), it uses the recorded term if one exists, otherwise shows it as text.
+6. **Voice input** is unaffected (commands and questions only).
+7. **Apple angle**: no additional guideline is triggered by recordings; rights in recordings go in the rights register (doc 03 3.4, checklist D3). If a third-party speech service speaks the guidance, it becomes another recipient of the guidance text and must be in the AI and privacy disclosures (doc 05, 7.11).
+
+New open question: for the personalised sankalpam, are **segment recordings with text-only slots** acceptable, or must every slot value have a recording (this multiplies the recording work, for example all gotras and all tithis)?
+
 ## 7.13 Open questions for Prab (to be answered on cards)
 
 1. **Avatar mode default**: ~~A, B or C above~~ **answered: C, illustrated with tilaka per sampradaya (7.15).**
@@ -180,7 +194,7 @@ What this changes in the plan: art commissioning and scholar review become a **P
 3. **Sub-sect treatment**: ask Vadakalai or Thenkalai at onboarding, or leave it as an optional later setting?
 4. **Community words**: hide "Iyer" and "Iyengar" and use sampradaya names, as recommended?
 5. **Who provides the artwork and the audio**: a commissioned illustrator with scholar review, and which scholars record?
-6. **Voice**: scholar recordings for mantras only, and system speech for explanations?
+6. **Voice**: ~~scholar recordings for mantras only, and system speech for explanations?~~ **answered: scholar-recorded mantras only; AI voice for guidance and explanations only (7.16).**
 7. **Languages for v1** among English, Tamil, Telugu, Kannada, Malayalam, Hindi, Sanskrit (the same as doc 06 decision 12).
 8. **Is the name "Vadhyar" with an AI label right**, or a name like "Vadhyar assistant"? (doc 06 decision 4)
 

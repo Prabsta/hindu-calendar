@@ -24,6 +24,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | R1 | Scholar content takes much longer and costs more than engineering, now for two traditions in sequence | High | High | Pilot 2 to 3 rituals in SriVaishnava first; pay scholars; size the library from the pilot (doc 03 3.9); start Tamil Smartha only after the SriVaishnava pipeline works; reuse shared content (nitya, Amavasya tarpanam steps) with variants rather than rewriting |
+| R2a | Recording volume, scholar availability and rights for the scholar-recorded-only mantra policy (doc 07 7.16) | High | High | Audio-coverage report per ritual; start with the first 3 rituals; text-only slots; rights register |
 | R2 | A wrong mantra or procedure reaches users | Medium | Very high (trust and religious harm) | Store-only mantras, hashes, validator, two-reviewer rule, "report a problem", fast withdrawal |
 | R3 | Sources disagree and users feel the app took sides | High | Medium | Show both, label authority, user-selectable tradition, family override |
 | R4 | Apple review: third-party AI consent, religion content, 1.2 for AI chat, developer entity | Medium | High (delay) | Section 5.7 checklist; submit under a company |
@@ -55,7 +56,7 @@ Recommended answers are in **bold** where I have one.
 10. **Pricing shape**: is the AI part of the main subscription, a higher tier, or a limited number of questions per month? Needs measured token costs first.
 11. **Publisher**: individual or company developer account, given 5.1.1(ix) [V] and the sensitivity of the data? **Company**.
 12. **Languages for the Vadhyar and content**: English, Tamil, Sanskrit script, Hindi, Telugu? Sets the content cost.
-13. **Voice**: scholar audio recordings (recommended) and who records; do you accept no text-to-speech for mantras?
+13. **Voice**: **decided by Prab on 2026-12-16: scholar-recorded mantras only**; the AI voice speaks guidance and explanations, never mantras (doc 07 section 7.16). Open follow-up: whether the personalised sankalpam may use recorded fixed segments with text-only slots, or needs a recording for every slot value. Who records is still open.
 14. **Human escalation**: do you want a "send this to a scholar" path eventually? That is a service with response times and liability.
 15. **Open or closed repo for content**: scholars may want credit and a say over reuse; the licence choice (open data, closed, attribution) affects partnerships and the Swiss AGPL question already raised in PR #5.
 16. **Kids and families**: confirm that v1 is adult-only with parent-entered child records, no child accounts.
