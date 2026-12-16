@@ -1,0 +1,5 @@
+skyfield>=1.49
+skyfield-data>=7.0   # ships NASA/JPL DE421 (public domain, valid 1900-2053)
+# Optional, only for the "swiss" backend (AGPL-3.0 or paid licence):
+# pyswisseph3
+pytest
