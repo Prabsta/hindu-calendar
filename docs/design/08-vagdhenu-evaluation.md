@@ -143,6 +143,56 @@ A fair test needs a GPU machine with huggingface.co reachable, which this contai
 4. Run Su-śrotā on the scholar recordings to see how often the ASR flags correct Vedic recitation, which shows how it would score a good learner [D].
 5. Pre-agree the pass mark: for example zero "acceptable for ritual" for Vedic items would confirm the verdict above.
 
+## 5c. Could it be extended to learn svara, and what else makes Vedic recitation complete?
+
+Prab's question: suppose we get the rights to, or commission, recordings by a live vadhyar for each sect, and train on them. Can Vāgdhenu be extended to svara, and once svara works, is anything else missing?
+
+**Short answer: possible in principle, but it is a new research and data project, not a small extension. The authors already tried the obvious route and it failed. Svara would then be one item on a long list, and a scholar, not an engineer, decides when the list is done.**
+
+### What the authors' own report says about adding pitch [V, tech report]
+
+- **Tried and failed:** a text-side pitch or "swara" token fed into the model. Result: "DEFINITIVE NEGATIVE ... never re-attempt". The reason given: the model fills in missing audio using the reference clip's own pitch, so a pitch token gives it nothing new to learn from (E68, §14) [V].
+- **Tried and failed:** a second route that trains a conditioner but "cannot control" pitch: "DEAD END" (E78) [V].
+- **What works:** supply a reference clip that already has the pitch pattern you want, and the output copies it roughly one for one [V]. For Vedic text this does not help us: we would need a reference for every mantra, and the model would copy that clip's pitch only for text of the same shape [D].
+- **What the authors say would be needed:** "a different architecture" with an explicit duration predictor and length regulator, designed on paper (`vrutta_conditioning_arch.md`) but "currently unbuilt" and gated behind a go/no-go test [V]. That design is for poetic metre, not svara [V: stated purpose; U: whether it would carry over].
+- **Earlier attempts, also dropped:** StyleTTS2, VITS2 and Matcha-TTS lines hit a ceiling on conjuncts and prosody before IndicF5 [V, report]; CosyVoice3 and Indic-Parler were tried and dropped [V, report list].
+
+### What extending it would involve [D unless marked]
+
+1. **Architecture.** Replace "copy the reference" with explicit controls: per-syllable duration and pitch (accent class: high, low, falling, plus the Vedic melodic variants) as inputs the model must obey. Either rebuild the Vāgdhenu model with the unbuilt design above, or use a model family that is built for explicit pitch and duration control (for example FastSpeech-style or VITS-style models). I have not tested any of these on Sanskrit [U].
+2. **Data.** Recordings by a qualified reciter of each target tradition, with the text marked with accents by a scholar, force-aligned to the audio, and the pitch contour extracted. The report's own experience: about 5 hours of one voice gave classical chant at the author's quality, and a 25-hour plan was left unfinished at about 3 hours recorded [V, report]. Vedic svara is a harder target, so my guess is tens of hours per tradition with accent marks checked line by line [U guess]. Scholars rather than engineers set the real number.
+3. **Fine-tune or retrain?** The authors fine-tuned IndicF5 on 5 hours of classical chant [V]. Fine-tuning the existing model can teach a new voice and a new style, but the report shows it will not give pitch control [V]. So real svara control means retraining with a new input design, not another fine-tune [D].
+4. **Compute.** The authors trained on two 48 GB RTX A6000 GPUs [V, report]. A retrain of this scale is within a few GPU-weeks on similar hardware [U guess]. Cost is small next to scholar time.
+5. **Rights.** Code is Apache-2.0 [V]; the weights' chain (IndicF5 gated page, NVIDIA vocoder terms) is unclear (section 3) [V]. A new model trained on a vadhyar's recordings needs a **written licence from the reciter** covering model training, the synthetic voice, and commercial use in the app, plus a decision about their name and credit. A copyright transfer is stronger than a licence but is a legal matter, and the vadhyar's community may have views on a recitation tradition being turned into a synthetic voice [U; legal and scholar advice needed].
+6. **A different route that fits the existing rule.** Scholar recordings played back as recordings (Prab's current decision) need none of the above. Synthesis only adds value for mantras that are not recorded, and the doc 04 rule already says no AI-written mantras [V, doc 04]. So the real question for svara synthesis is whether the product needs it at all [D].
+
+### Beyond svara: what else completes Vedic recitation [U until a scholar confirms each]
+
+| # | Item | Why it is on the list |
+|---|---|---|
+| 1 | **Svara itself**, shakha by shakha | Different shakhas and Vedas treat accents differently (a search snippet says Rigveda and Yajurveda differ on svarita [U]) |
+| 2 | **Recitation modes**: samhita (continuous), pada (word by word), krama, jata, ghana and others | Home rituals mostly use samhita, but the pada and krama habits shape the pauses [U] |
+| 3 | **Sandhi and Vedic-specific joining rules** | The Vedic text has its own exceptions; the tool's classical visarga rewriting (section 5b) may change them [V: tool rewrites; U: exceptions] |
+| 4 | **Rules in the Prātiśākhya** (the shakha's own pronunciation manual; Taittirīya Prātiśākhya for Taittiriya) | Defines letter-by-letter pronunciation, nasalisation and lengthening [U] |
+| 5 | **Special sounds**: jihvāmūlīya and upadhmānīya (breath sounds before k and p), the Vedic retroflex ḷ, nasalised vowels, anusvara and visarga variants | The tool has a convention for some of them [V] but it is the classical one [U] |
+| 6 | **Special rules of the Taittirīya Saṃhitā text** (marks, repeats, pauses) | Must be listed by a scholar of that text; I cannot name them reliably [U] |
+| 7 | **Tempo and breath**: slow, even pace, where to breathe, pause lengths | A vadhyar varies pace by ritual step [U]; the tool has one fixed pace [V] |
+| 8 | **Tamil-region and family habits** | Local accent, teacher lineage, and which version of a mantra the family uses [U] |
+| 9 | **Hand and body practice** where traditions use it (for example hand gestures with Samaveda singing) | Not audio, but part of the tradition [U] |
+| 10 | **Text edition**: the exact version and accent marks of each mantra in the sutra the family follows | A recording is only right against a named text (doc 03) [D] |
+| 11 | **Sankalpam slots**: names, gotra, date and place said inside the mantra rhythm | Needs the recording design question in doc 06 (open) [V] |
+| 12 | **Transmission**: tradition often requires learning from a teacher by ear | Whether an app may teach it at all is the family's and scholars' decision [U] |
+
+### Who validates, and what only a scholar can judge
+
+- Each mantra and each recording, **per shakha and per sampradaya**, by a named scholar who holds that tradition, not one general reviewer.
+- Whether a synthetic voice is acceptable at all for Vedic mantras, even if the sound is perfect. This is a religious judgement, not an engineering result.
+- The sign-off should be recorded per item, with the scholar's name, the date and the text edition (doc 03's review fields) [D].
+
+### Infographics and the Ahobila Mutt
+
+I have **not** produced the Vadakalai and Thenkalai infographics in this PR. One caution I can give now [U, to be confirmed by a scholar]: as far as I understand, the Ahobila Mutt is a Vadakalai institution, so it would be an authority for the Vadakalai tilak and not for Thenkalai. A Thenkalai infographic needs its own authority, which a scholar must name. Whichever mutt is used, the source for each marking must be a document I have read, not my memory.
+
 ## 6. Where it could help, ranked
 
 1. **Metre check on classical verse text** (`chandas_labeler.py`, `tts_meter.py`): offline, free, catches a wrong or missing syllable in a stored stotra. I ran the labeler on the Gita 4.7 verse and on Vasudevasutam and got the expected 32-syllable scans [V]; I did not verify the detected metre names [U]. Use only for classical verse, with a scholar spot-check.
@@ -189,7 +239,8 @@ These are **claims to confirm or correct**, not facts for the app. They also go 
 1. Confirm the verdict: Vāgdhenu stays out of ritual recitation. (Recommended.)
 2. Should I ask the Vāgdhenu author for a licence statement on weights, generated audio and voice, and an opinion on a Vedic roadmap? Costs one email, commits us to nothing. Needs Prab to send or approve it.
 3. Do you want a one-day prototype later on a GPU machine you control (huggingface.co must be reachable): chant ten classical stotras and score ten scholar recordings, with a scholar listening?
-4. Is Divya Prabandham (Tamil) in scope for the Vadhyar's recitation, and if so who records it?
+4. If svara synthesis is wanted at all: commission a scoped research feasibility study first (a few hours of one reciter, one tradition, scholar-annotated), before any larger recording or legal commitment.
+5. Is Divya Prabandham (Tamil) in scope for the Vadhyar's recitation, and if so who records it?
 
 ## Sources read in this task
 
