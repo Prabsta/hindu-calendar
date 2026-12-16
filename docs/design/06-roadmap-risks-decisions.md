@@ -44,7 +44,7 @@ Why AI comes after guided mode [D]: guided mode is the value that does not depen
 
 Recommended answers are in **bold** where I have one.
 
-1. **First tradition and sampradaya**: **decided by Prab on 2026-12-16: both, in sequence. SriVaishnava first (the stated focus), then Tamil Smartha.** SriVaishnava Vadakalai and Thenkalai are sub-traditions inside the first wave; whether both are in wave 1 or Thenkalai follows is still open, to settle with the first scholar. This sets the first rule packs and rituals. **Effect: scholar review roughly doubles** over a single tradition (a second scholar or a scholar qualified in both, a second set of variants, audio, artwork and eval sets), and the second wave must not slow the first.
+1. **First tradition and sampradaya**: **decided by Prab on 2026-12-16: both, in sequence. SriVaishnava first (the stated focus), then Tamil Smartha.** SriVaishnava Vadakalai and Thenkalai are sub-traditions inside the first wave; Prab also decided (2026-12-16) to ask Vadakalai or Thenkalai at onboarding (doc 07 7.18), so Thenkalai users will arrive in wave 1; whether Thenkalai content is ready in wave 1 or follows is still open, to settle with the first scholar. This sets the first rule packs and rituals. **Effect: scholar review roughly doubles** over a single tradition (a second scholar or a scholar qualified in both, a second set of variants, audio, artwork and eval sets), and the second wave must not slow the first.
 2. **Who are the scholars?** Do you have, or can you recruit, 1 to 2 qualified people to author and review, paid or volunteer? Without this, phases 3 and 4 do not start. **Recruit one for the pilot before any build**.
 3. **Authority when sources disagree**: a named mutt or almanac (for example the Ahobila Mutt calculator for Ekadashi, `docs/ios-app-architecture.md` section 6.2) or Drik Panchang, with the user able to switch? **Named mutt authority for your sampradaya, switchable**.
 4. **Naming**: "AI Vadhyar", "Vadhyar assistant", or something else? **Include "AI" in the visible label** and avoid implying a human or a divine authority.
@@ -64,6 +64,7 @@ Recommended answers are in **bold** where I have one.
 18. **Avatar default** (doc 07 sections 7.10 and 7.15): **decided by Prab on 2026-12-16: illustrated vadhyar, tilaka per sampradaya**, with scholar-approved artwork per tradition, the respect safeguards in 7.15, and a voice-only opt-out. (My earlier recommendation was voice or abstract by default; Prab chose the illustrated option.)
 19. **Community words in onboarding**: **decided by Prab on 2026-12-16: both, sampradaya first.** Onboarding leads with sampradaya names (Smartha, SriVaishnava, Madhwa) and shows the familiar community name (Iyer, Iyengar) as a secondary hint only (doc 07 section 7.17). **A scholar reviews the exact wording** of all labels and hints in every language.
 20. **First tradition scope for the personalisation layer**: follows decision 1: SriVaishnava first, then Tamil Smartha. Madhwa and regional Smartha traditions from the Gemini material are later waves.
+21. **Sub-sect question**: **decided by Prab on 2026-12-16: ask Vadakalai or Thenkalai at onboarding for SriVaishnava users**, with "I'm not sure" so it never blocks setup (doc 07 section 7.18).
 
 ## 6.4 What I recommend doing next, in order
 

@@ -198,11 +198,23 @@ New open question: for the personalised sankalpam, are **segment recordings with
 5. The hints are not shown on widgets, notifications or share cards (same privacy rule as the avatar, 7.15 item 7).
 6. Apple angle: the screen is neutral descriptive text; 1.1.1 concerns discriminatory or mean-spirited content about religion [V]. Keep hints descriptive, not ranking, and keep community words out of marketing copy and keywords unless a scholar and Prab agree.
 
+## 7.18 Decision: ask the sub-sect at onboarding (Prab, 2026-12-16)
+
+**Chosen**: SriVaishnava users are asked **Vadakalai or Thenkalai during onboarding**, not later. Rules [D]:
+
+1. The question appears right after the user picks SriVaishnava, as one short step with a plain explanation ("this affects some festival days, prayers and the avatar's marks").
+2. Options: Vadakalai, Thenkalai, **"I'm not sure"** (never blocks setup), and optionally "Prefer not to say". With "not sure", the app uses sub-sect-neutral content where the scholars say a neutral version exists, shows "your sub-tradition affects this step; ask your family or acharya" where it does not, and uses a neutral avatar mark set. The user can set it later in Settings and sees a gentle prompt only where it changes a result.
+3. The answer is user-set and never inferred (7.15 item 3). It drives the `sub_tradition` variant key (doc 03 3.6), the avatar's mark variant (7.15) and the mutt authority choice.
+4. It is sensitive belief data: stored on the device, not sent to the AI unless the user has allowed that category (doc 02 2.4, doc 04 4.6).
+5. The label wording (Vadakalai, Thenkalai, the one-line explanation) goes through scholar wording review (7.17 item 3), and the explanation must not rank or criticise either.
+6. Other sampradayas get their own sub-questions only when scholars define them (for example Smartha mutt affiliation); the onboarding step is data-driven, not hard-coded.
+7. This also resolves the earlier open question of whether Thenkalai needs wave-1 content: asking at onboarding means Thenkalai users will arrive in wave 1. Until Thenkalai content is approved they get the neutral or "not yet available for your sub-tradition" path (decision 1 follow-up in doc 06 stays open for scheduling).
+
 ## 7.13 Open questions for Prab (to be answered on cards)
 
 1. **Avatar mode default**: ~~A, B or C above~~ **answered: C, illustrated with tilaka per sampradaya (7.15).**
 2. **First tradition for the avatar and phrases**: ~~SriVaishnava only, or all three~~ **answered: SriVaishnava first, then Tamil Smartha (doc 06 decision 1).**
-3. **Sub-sect treatment**: ask Vadakalai or Thenkalai at onboarding, or leave it as an optional later setting?
+3. **Sub-sect treatment**: ~~ask at onboarding or later?~~ **answered: at onboarding, with "I'm not sure" (7.18).**
 4. **Community words**: ~~hide "Iyer" and "Iyengar"?~~ **answered: both, sampradaya first, community name as a secondary hint (7.17); scholar to review wording.**
 5. **Who provides the artwork and the audio**: a commissioned illustrator with scholar review, and which scholars record?
 6. **Voice**: ~~scholar recordings for mantras only, and system speech for explanations?~~ **answered: scholar-recorded mantras only; AI voice for guidance and explanations only (7.16).**
